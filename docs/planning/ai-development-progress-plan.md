@@ -21,7 +21,7 @@
 | --- | --- | --- | --- | --- |
 | Phase 0 | 资料分析、技术调研、方案设计、文档体系和模板建设 | Done | 2026-05-16 13:00 | 2026-05-16 14:16 |
 | Phase 1 | 仓库基线、进度治理、README、校验脚本、示例变更、初始提交 | Done | 2026-05-16 14:16 | 2026-05-16 14:21 |
-| Phase 2 | MVP 工程骨架：状态机、Tool Registry、MCP 配置读取、Eval 规则读取 | Pending |  |  |
+| Phase 2 | MVP 工程骨架：状态机、Tool Registry、MCP 配置读取、Eval 规则读取 | In Progress | 2026-05-16 14:50 |  |
 | Phase 3 | Dry Run、测试回归、质量门禁、运营看板和多项目推广准备 | Pending |  |  |
 
 ## 全量任务计划
@@ -40,7 +40,7 @@
 | TASK-009 | 创建示例 Changes 变更目录 | Phase 1 | P0 | Done | 2026-05-16 14:18 | 2026-05-16 14:19 | `.harness/changes/example-agent-harness-init-20260516/` |
 | TASK-010 | 执行完整性校验并更新任务状态 | Phase 1 | P0 | Done | 2026-05-16 14:19 | 2026-05-16 14:20 | `scripts/validate-harness.ps1` 校验通过 |
 | TASK-011 | 创建初始 Git 提交 | Phase 1 | P0 | Done | 2026-05-16 14:20 | 2026-05-16 14:21 | Commit `0053b33` |
-| TASK-012 | 规划 MVP 工程骨架 | Phase 2 | P1 | Pending |  |  | 后续工程设计与实现计划 |
+| TASK-012 | 规划 MVP 工程骨架 | Phase 2 | P1 | Done | 2026-05-16 14:50 | 2026-05-16 14:53 | `docs/planning/mvp-engineering-skeleton-plan.md`，变更归档 `.harness/changes/task-012-mvp-engineering-skeleton-20260516/` |
 | TASK-013 | 实现 MVP 工程骨架 | Phase 2 | P1 | Pending |  |  | 状态机、Registry、配置读取、Eval 读取 |
 | TASK-014 | 执行 Dry Run 和回归检查 | Phase 3 | P1 | Pending |  |  | Dry Run 记录、回归报告 |
 | TASK-015 | 创建仓库级 AGENTS.md 指令文档 | Phase 1 | P0 | Done | 2026-05-16 14:28 | 2026-05-16 14:29 | `AGENTS.md`，校验通过 |

@@ -15,6 +15,7 @@
 | [详细设计](architecture/detailed-design.md) | 定义模块接口、状态机、Tool Registry、MCP Gateway、记忆与评估设计 |
 | [执行计划](planning/execution-plan.md) | 按阶段推进 MVP、Hardening、Scale 的建设工作 |
 | [开发任务清单](planning/development-task-breakdown.md) | 可直接分配给工程师或 Agent 的任务拆解 |
+| [MVP 工程骨架计划](planning/mvp-engineering-skeleton-plan.md) | 定义状态机、Tool Registry、MCP 配置读取、Eval 规则读取和 Dry Run 的 Phase 2 实施边界 |
 | [实施 Runbook](planning/implementation-runbook.md) | 从试点项目选择到完成第一条闭环的操作步骤 |
 | [测试与回归方案](testing/test-and-regression-plan.md) | 单测、集成、轨迹评估、回归和验收策略 |
 | [回归检查清单](testing/regression-checklist.md) | 发布前和变更后的逐项检查清单 |
