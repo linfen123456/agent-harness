@@ -23,6 +23,7 @@
 | Phase 1 | 仓库基线、进度治理、README、校验脚本、示例变更、初始提交 | Done | 2026-05-16 14:16 | 2026-05-16 14:21 |
 | Phase 2 | MVP 工程骨架：状态机、Tool Registry、MCP 配置读取、Eval 规则读取 | Done | 2026-05-16 14:50 | 2026-05-16 15:03 |
 | Phase 3 | Dry Run、测试回归、质量门禁、运营看板和多项目推广准备 | Done | 2026-05-16 15:17 | 2026-05-16 15:22 |
+| Phase 4 | Hardening：本地持久化、依赖策略、权限审批、Eval Pipeline 和外部验证准备 | In Progress | 2026-05-16 16:03 |  |
 
 ## 全量任务计划
 
@@ -50,6 +51,7 @@
 | TASK-019 | 准备试点项目接入包 | Phase 3 | P1 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | `scripts/create-pilot-onboarding-checklist.ps1`，试点接入指南 |
 | TASK-020 | 固化 MCP Server readiness 预检 | Phase 3 | P1 | Done | 2026-05-16 15:54 | 2026-05-16 15:57 | `scripts/harness/mcp-readiness.ps1`，真实启动阻塞条件已记录 |
 | TASK-021 | 执行真实试点接入与 MCP/CI 外部验证 | Phase 3 | P1 | Blocked | 2026-05-16 15:59 |  | 阻塞：需要试点项目路径、构建/测试命令、网络/包下载授权和外部 CI 权限 |
+| TASK-022 | 实现本地 Task/Run/Tool/Cost 持久化骨架 | Phase 4 | P1 | Done | 2026-05-16 16:03 | 2026-05-16 16:10 | `scripts/harness/local-store.ps1`，ADR-003，回归检查 PASS 14/0 |
 
 ## 维护规则
 

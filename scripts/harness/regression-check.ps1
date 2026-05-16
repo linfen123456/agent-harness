@@ -14,6 +14,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/config-schema.ps1")
 . (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
 . (Join-Path $rootPath "scripts/harness/mcp-readiness.ps1")
+. (Join-Path $rootPath "scripts/harness/local-store.ps1")
 
 function New-CheckResult {
     param(
@@ -95,6 +96,18 @@ $costPassed = (
     $route.model -eq "frontier-review"
 )
 $results += New-CheckResult -Area "cost" -Check "Cost accounting and budget fuse" -Passed $costPassed -Evidence "total_tokens=$($costEstimate.total_tokens); total_cost_micros=$($costEstimate.total_cost_micros); decision=$($costEstimate.decision); high_risk_model=$($route.model)" -ResidualRisk "Local policy pricing only; real provider billing and dashboards remain future work."
+
+$storeSummary = Invoke-HarnessLocalStoreSeed -RootPath $rootPath -RunIdentifier "$regressionRunId-store" -TaskIdentifier "TASK-REGRESSION-STORE"
+$storeSummaryAfterSecondSeed = Invoke-HarnessLocalStoreSeed -RootPath $rootPath -RunIdentifier "$regressionRunId-store" -TaskIdentifier "TASK-REGRESSION-STORE"
+$storePassed = (
+    $storeSummaryAfterSecondSeed.verdict -eq "PASS" -and
+    $storeSummaryAfterSecondSeed.task_count -eq 1 -and
+    $storeSummaryAfterSecondSeed.run_count -eq 1 -and
+    $storeSummaryAfterSecondSeed.tool_call_count -eq 2 -and
+    $storeSummaryAfterSecondSeed.cost_record_count -eq 1 -and
+    $storeSummaryAfterSecondSeed.total_cost_micros -gt 0
+)
+$results += New-CheckResult -Area "persistence" -Check "Local Task/Run/Tool/Cost store preserves integrity and idempotency" -Passed $storePassed -Evidence "store_path=$($storeSummary.store_path); tasks=$($storeSummaryAfterSecondSeed.task_count); runs=$($storeSummaryAfterSecondSeed.run_count); tool_calls=$($storeSummaryAfterSecondSeed.tool_call_count); costs=$($storeSummaryAfterSecondSeed.cost_record_count); total_cost=$($storeSummaryAfterSecondSeed.total_cost_micros)" -ResidualRisk "Local JSONL skeleton only; transactional database behavior remains future Hardening work."
 
 $failed = @($results | Where-Object { -not $_.passed })
 $verdict = if ($failed.Count -eq 0) { "PASS" } else { "FAIL" }

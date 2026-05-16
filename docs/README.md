@@ -24,6 +24,7 @@
 | [项目交付推进清单](planning/project-delivery-checklist.md) | 当前产物状态、启动条件、完成条件和项目接入检查 |
 | [ADR-001](decisions/ADR-001-agent-harness-architecture.md) | 记录采用分层 Harness + 项目 `.harness` 双层架构的决策 |
 | [ADR-002](decisions/ADR-002-yaml-configuration-parsing-strategy.md) | 记录 MVP 阶段受限 YAML 解析、schema 检查和后续迁移策略 |
+| [ADR-003](decisions/ADR-003-local-persistence-strategy.md) | 记录 Hardening 本地 JSONL 持久化骨架和数据库迁移触发条件 |
 
 ## 推荐执行顺序
 
@@ -39,3 +40,4 @@
 - 项目 Harness 模板：`.harness/`
 - MCP 配置模板：`.harness/mcp/`
 - 评估规则模板：`.harness/evals/`
+- 本地 Harness 自动化脚本：`scripts/harness/`，包括状态机、Tool Registry、Eval、成本预算、Trace 归档、MCP readiness 和本地持久化骨架
