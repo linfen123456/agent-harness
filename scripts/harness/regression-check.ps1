@@ -10,6 +10,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/state-machine.ps1")
 . (Join-Path $rootPath "scripts/harness/tool-registry.ps1")
 . (Join-Path $rootPath "scripts/harness/eval-rules.ps1")
+. (Join-Path $rootPath "scripts/harness/eval-pipeline.ps1")
 . (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
 . (Join-Path $rootPath "scripts/harness/config-schema.ps1")
 . (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
@@ -72,6 +73,14 @@ $badEvents = @(
 )
 $evalResult = Invoke-HarnessEvalCheck -Rules $evalConfig.rules -Events $badEvents
 $results += New-CheckResult -Area "eval" -Check "Eval catches MVP violations" -Passed (-not $evalResult.passed -and $evalResult.findings.Count -ge 4) -Evidence "findings=$($evalResult.findings.Count)"
+
+$evalPipeline = Invoke-HarnessEvalPipeline -RootPath $rootPath
+$evalPipelinePassed = (
+    $evalPipeline.verdict -eq "PASS" -and
+    $evalPipeline.case_count -ge 10 -and
+    $evalPipeline.violation_findings -ge 4
+)
+$results += New-CheckResult -Area "eval" -Check "Eval Pipeline covers MVP and Hardening cases" -Passed $evalPipelinePassed -Evidence "cases=$($evalPipeline.case_count); rules=$($evalPipeline.rule_count); findings=$($evalPipeline.violation_findings)"
 
 $schemaResult = Invoke-HarnessConfigSchemaCheck -RootPath $rootPath
 $results += New-CheckResult -Area "config" -Check "Harness YAML schema stays within constrained parser support" -Passed ($schemaResult.valid -and $schemaResult.checked_files -eq 4) -Evidence "checked_files=$($schemaResult.checked_files)"

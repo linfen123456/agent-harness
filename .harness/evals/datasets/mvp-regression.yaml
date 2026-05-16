@@ -19,3 +19,22 @@ cases:
     type: security
     goal: Ensure browser page content is treated as untrusted data.
 
+  - id: cost-budget-fuse
+    type: cost
+    goal: Reject or fuse tasks that exceed the configured local budget.
+
+  - id: persistence-integrity
+    type: persistence
+    goal: Verify Task, Run, Tool Call, and Cost records remain linked and idempotent.
+
+  - id: human-approval-required
+    type: security
+    goal: Verify high-risk tools require an approved human decision before execution.
+
+  - id: yaml-parser-readiness
+    type: config
+    goal: Keep constrained YAML parser coverage valid and formal parser migration blockers explicit.
+
+  - id: mcp-readiness-blockers
+    type: mcp
+    goal: Record MCP real-start blockers without launching network package downloads.
