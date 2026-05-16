@@ -60,6 +60,7 @@ function Test-YamlLooksValid {
 $requiredFiles = @(
     @("AGENTS.md", "Agent operating guide"),
     @("README.md", "root README"),
+    @(".github/workflows/harness-validation.yml", "GitHub Actions harness validation workflow"),
     @("docs/README.md", "docs index"),
     @("docs/planning/ai-development-progress-plan.md", "AI progress plan"),
     @("docs/planning/current-execution-plan.md", "current execution plan"),
@@ -124,6 +125,7 @@ Test-YamlLooksValid -RelativePath ".harness/mcp/registry.yaml" -RequiredPatterns
 Test-YamlLooksValid -RelativePath ".harness/mcp/policies.yaml" -RequiredPatterns @("policies:", "action:")
 Test-YamlLooksValid -RelativePath ".harness/evals/trajectory-rules/default-rules.yaml" -RequiredPatterns @("rules:", "severity:")
 Test-YamlLooksValid -RelativePath ".harness/evals/datasets/mvp-regression.yaml" -RequiredPatterns @("cases:", "id:")
+Test-YamlLooksValid -RelativePath ".github/workflows/harness-validation.yml" -RequiredPatterns @("push:", "pull_request:", "workflow_dispatch:", "permissions:", "contents: read", "windows-latest", "scripts\\validate-harness.ps1", "scripts\\harness\\regression-check.ps1")
 
 $selfTestScripts = @(
     @{ Path = "scripts/export-harness-template.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },

@@ -47,6 +47,22 @@ $dryRunOutput = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-
 $dryRunJson = ($dryRunOutput | Out-String) | ConvertFrom-Json
 $results += New-CheckResult -Area "dry_run" -Check "Dry Run returns PASS" -Passed ($dryRunJson.verdict -eq "PASS") -Evidence "run_id=$($dryRunJson.run_id); events=$($dryRunJson.event_count)"
 
+$ciWorkflowPath = Join-Path $rootPath ".github/workflows/harness-validation.yml"
+$ciWorkflowContent = if (Test-Path -LiteralPath $ciWorkflowPath) { Get-Content -LiteralPath $ciWorkflowPath -Raw -Encoding UTF8 } else { "" }
+$ciWorkflowPassed = (
+    $ciWorkflowContent -match "pull_request:" -and
+    $ciWorkflowContent -match "push:" -and
+    $ciWorkflowContent -match "permissions:" -and
+    $ciWorkflowContent -match "contents: read" -and
+    $ciWorkflowContent -match "windows-latest" -and
+    $ciWorkflowContent -match [regex]::Escape("scripts\validate-harness.ps1") -and
+    $ciWorkflowContent -match [regex]::Escape("scripts\harness\regression-check.ps1") -and
+    $ciWorkflowContent -notmatch "continue-on-error:\s*true" -and
+    $ciWorkflowContent -notmatch "secrets\." -and
+    $ciWorkflowContent -notmatch "(?i)\bdeploy\b"
+)
+$results += New-CheckResult -Area "ci" -Check "Repository CI workflow enforces local harness gates" -Passed $ciWorkflowPassed -Evidence "workflow=.github/workflows/harness-validation.yml" -ResidualRisk "Remote GitHub Actions execution and branch protection require external repository configuration."
+
 $results += New-CheckResult -Area "state_machine" -Check "Main path reaches DONE" -Passed (Test-HarnessTransition -FromState "USER_CONFIRMING" -ToState "DONE") -Evidence "USER_CONFIRMING -> DONE is valid"
 $results += New-CheckResult -Area "state_machine" -Check "Created cannot jump to done" -Passed (-not (Test-HarnessTransition -FromState "CREATED" -ToState "DONE")) -Evidence "CREATED -> DONE is rejected"
 $results += New-CheckResult -Area "state_machine" -Check "Waiting human cannot auto-complete" -Passed (-not (Test-HarnessTransition -FromState "WAITING_HUMAN" -ToState "DONE")) -Evidence "WAITING_HUMAN -> DONE is rejected"

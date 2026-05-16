@@ -33,6 +33,7 @@
 | TASK-025 | 增强本地 Eval Pipeline 覆盖 | Done | 2026-05-16 16:23 | 2026-05-16 16:29 | 已新增 `scripts/harness/eval-pipeline.ps1`，Eval cases 10；回归检查 PASS 17/0 |
 | TASK-026 | 准备多项目 Harness 模板导出骨架 | Done | 2026-05-16 16:30 | 2026-05-16 16:36 | 已新增 `scripts/export-harness-template.ps1`；模板文件 13；回归检查 PASS 18/0 |
 | TASK-027 | 实现本地 Context Loader 骨架 | Done | 2026-05-16 18:05 | 2026-05-16 18:14 | 已新增 `scripts/harness/context-loader.ps1`；Dry Run 17 events；回归检查 PASS 19/0 |
+| TASK-028 | 添加仓库级 Harness CI 工作流 | Done | 2026-05-16 18:40 | 2026-05-16 18:47 | 已新增 `.github/workflows/harness-validation.yml`；回归检查 PASS 20/0；Harness 校验通过 Checked files 40 |
 
 ## 执行日志
 
@@ -77,6 +78,8 @@
 | 2026-05-16 16:36 | 完成 TASK-026：模板 manifest 和 copy plan 本地生成、自检和回归门禁已完成；聚合回归 PASS 18/0。 |
 | 2026-05-16 18:05 | 开始执行 TASK-027：本地 Context Loader 骨架，加载分层上下文并记录来源和 Token 估算。 |
 | 2026-05-16 18:14 | 完成 TASK-027：Context Loader、Dry Run context_loaded、Eval 用例和回归门禁已完成；聚合回归 PASS 19/0。 |
+| 2026-05-16 18:40 | 开始执行 TASK-028：添加仓库级 GitHub Actions 工作流，运行本地 Harness 校验和聚合回归门禁。 |
+| 2026-05-16 18:47 | 完成 TASK-028：CI workflow、本地 baseline guard 和聚合回归 CI 检查已完成；聚合回归 PASS 20/0，Harness 校验通过 Checked files 40。 |
 
 ## 阻塞项
 
@@ -89,3 +92,4 @@
 1. 等待用户提供 TASK-021 的解除条件。
 2. 获得授权后执行真实试点接入、MCP Server 启动/失败验证和外部 CI 验证。
 3. 等待 TASK-021 真实外部验证解除条件，或继续规划更深层平台能力。
+4. 如仓库推送到 GitHub，由仓库管理员启用 Actions 并把 `Harness Validation` 配置为必需状态检查。

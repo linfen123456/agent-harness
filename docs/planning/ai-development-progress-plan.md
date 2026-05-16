@@ -57,6 +57,7 @@
 | TASK-025 | 增强本地 Eval Pipeline 覆盖 | Phase 4 | P1 | Done | 2026-05-16 16:23 | 2026-05-16 16:29 | `scripts/harness/eval-pipeline.ps1`，Eval cases 10，回归检查 PASS 17/0 |
 | TASK-026 | 准备多项目 Harness 模板导出骨架 | Phase 4 | P1 | Done | 2026-05-16 16:30 | 2026-05-16 16:36 | `scripts/export-harness-template.ps1`，模板文件 13，回归检查 PASS 18/0 |
 | TASK-027 | 实现本地 Context Loader 骨架 | Phase 4 | P1 | Done | 2026-05-16 18:05 | 2026-05-16 18:14 | `scripts/harness/context-loader.ps1`，Dry Run 17 events，回归检查 PASS 19/0 |
+| TASK-028 | 添加仓库级 Harness CI 工作流 | Phase 4 | P1 | Done | 2026-05-16 18:40 | 2026-05-16 18:47 | `.github/workflows/harness-validation.yml`；回归检查 PASS 20/0；Harness 校验通过 Checked files 40 |
 
 ## 维护规则
 
