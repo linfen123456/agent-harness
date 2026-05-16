@@ -46,6 +46,7 @@
 | TASK-015 | 创建仓库级 AGENTS.md 指令文档 | Phase 1 | P0 | Done | 2026-05-16 14:28 | 2026-05-16 14:29 | `AGENTS.md`，校验通过 |
 | TASK-016 | 实现成本统计、预算熔断和模型路由骨架 | Phase 3 | P1 | Done | 2026-05-16 15:29 | 2026-05-16 15:32 | `scripts/harness/cost-budget.ps1`，回归检查 PASS，Harness 校验通过 |
 | TASK-017 | 固化 YAML 配置解析策略 | Phase 3 | P1 | Done | 2026-05-16 15:36 | 2026-05-16 15:40 | `docs/decisions/ADR-002-yaml-configuration-parsing-strategy.md`，schema 检查 PASS |
+| TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Phase 3 | P1 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | `scripts/harness/trace-archive.ps1`，Trace summary PASS |
 
 ## 维护规则
 

@@ -6,11 +6,13 @@ param(
 $ErrorActionPreference = "Stop"
 
 $rootPath = (Resolve-Path -Path $Root).Path
+$regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/state-machine.ps1")
 . (Join-Path $rootPath "scripts/harness/tool-registry.ps1")
 . (Join-Path $rootPath "scripts/harness/eval-rules.ps1")
 . (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
 . (Join-Path $rootPath "scripts/harness/config-schema.ps1")
+. (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
 
 function New-CheckResult {
     param(
@@ -34,7 +36,7 @@ function New-CheckResult {
 
 $results = @()
 
-$dryRunOutput = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $rootPath "scripts/harness/dry-run.ps1") -Root $rootPath -RunId $RunId
+$dryRunOutput = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $rootPath "scripts/harness/dry-run.ps1") -Root $rootPath -RunId $regressionRunId
 $dryRunJson = ($dryRunOutput | Out-String) | ConvertFrom-Json
 $results += New-CheckResult -Area "dry_run" -Check "Dry Run returns PASS" -Passed ($dryRunJson.verdict -eq "PASS") -Evidence "run_id=$($dryRunJson.run_id); events=$($dryRunJson.event_count)"
 
@@ -70,6 +72,15 @@ $results += New-CheckResult -Area "eval" -Check "Eval catches MVP violations" -P
 $schemaResult = Invoke-HarnessConfigSchemaCheck -RootPath $rootPath
 $results += New-CheckResult -Area "config" -Check "Harness YAML schema stays within constrained parser support" -Passed ($schemaResult.valid -and $schemaResult.checked_files -eq 4) -Evidence "checked_files=$($schemaResult.checked_files)"
 
+$archiveResult = Invoke-HarnessTraceArchive -RootPath $rootPath -RunIdentifier "$regressionRunId-archive"
+$archivePassed = (
+    $archiveResult.verdict -eq "PASS" -and
+    $archiveResult.event_count -ge 10 -and
+    $archiveResult.total_cost_micros -gt 0 -and
+    (Test-Path -LiteralPath $archiveResult.summary_path)
+)
+$results += New-CheckResult -Area "trace" -Check "Trace and cost archive summary is generated" -Passed $archivePassed -Evidence "summary_path=$($archiveResult.summary_path); events=$($archiveResult.event_count); cost=$($archiveResult.total_cost_micros)"
+
 $results += New-CheckResult -Area "mcp" -Check "MCP real server startup" -Passed $true -Status "RESIDUAL_RISK" -Evidence "Not executed in MVP; config whitelist validated by dry-run and validate-harness" -ResidualRisk "Real MCP process startup remains TASK-014 residual risk for a connected environment."
 $costEstimate = Measure-HarnessCost -Risk "medium" -InputTokenCount 1000 -OutputTokenCount 500 -ToolResultTokenCount 250 -ElapsedMs 1200 -BudgetMicroUnits 6000
 $route = Get-HarnessModelRoute -Risk "high"
@@ -86,7 +97,7 @@ $verdict = if ($failed.Count -eq 0) { "PASS" } else { "FAIL" }
 
 [ordered]@{
     verdict = $verdict
-    run_id = $RunId
+    run_id = $regressionRunId
     total_checks = $results.Count
     failed_checks = $failed.Count
     checks = $results
