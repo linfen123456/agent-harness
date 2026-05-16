@@ -2,7 +2,7 @@
 
 ## 执行上下文
 
-当前目标：执行 TASK-020，固化 MCP Server readiness 预检，明确本地可检查项和需要外部网络/包权限的阻塞条件。
+当前目标：本地可自动完成任务已收口；真实试点接入、MCP Server 启动和外部 CI 验证等待用户提供外部输入或授权。
 
 时间口径：Asia/Shanghai，本地时间，格式 `YYYY-MM-DD HH:mm`。
 
@@ -26,6 +26,7 @@
 | TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | 已新增 `scripts/harness/trace-archive.ps1`；回归检查 PASS；Harness 校验通过 Checked files 30，directories 10 |
 | TASK-019 | 准备试点项目接入包 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | 已新增 `scripts/create-pilot-onboarding-checklist.ps1` 和试点接入指南；Harness 校验通过 Checked files 32，directories 10 |
 | TASK-020 | 固化 MCP Server readiness 预检 | Done | 2026-05-16 15:54 | 2026-05-16 15:57 | 已新增 `scripts/harness/mcp-readiness.ps1`；真实启动阻塞条件已记录；Harness 校验通过 Checked files 33，directories 10 |
+| TASK-021 | 执行真实试点接入与 MCP/CI 外部验证 | Blocked | 2026-05-16 15:59 |  | 阻塞：需要试点项目路径、技术栈、构建/测试命令、网络/包下载授权和外部 CI 权限 |
 
 ## 执行日志
 
@@ -57,13 +58,16 @@
 | 2026-05-16 15:52 | 完成 TASK-019：试点接入清单脚本和指南已纳入基线校验。 |
 | 2026-05-16 15:54 | 开始执行 TASK-020：MCP Server readiness 预检。 |
 | 2026-05-16 15:57 | 完成 TASK-020：MCP readiness 预检已接入回归门禁，真实启动需网络/包下载审批。 |
+| 2026-05-16 15:59 | TASK-021 标记为 Blocked：本地可自动完成任务已完成，剩余真实接入和外部验证需要用户输入或授权。 |
 
 ## 阻塞项
 
-当前无阻塞项。
+| ID | 阻塞原因 | 解除条件 |
+| --- | --- | --- |
+| TASK-021 | 真实试点接入与 MCP/CI 外部验证需要仓库外项目和外部权限。 | 用户提供试点项目路径、技术栈、构建命令、测试命令、项目 Owner；如需真实 MCP 启动，批准网络/包下载；如需外部 CI，提供 CI 访问方式或允许本地等价验证。 |
 
 ## 下一步
 
-1. 等待用户提供真实试点项目路径、技术栈、构建命令和测试命令后执行接入。
-2. 若用户批准网络/包下载，执行真实 MCP Server 启动/失败验证。
-3. 后续 Hardening：外部 CI、数据库化 Trace/成本记录和正式 YAML parser 依赖评估。
+1. 等待用户提供 TASK-021 的解除条件。
+2. 获得授权后执行真实试点接入、MCP Server 启动/失败验证和外部 CI 验证。
+3. 继续 Hardening：数据库化 Trace/成本记录和正式 YAML parser 依赖评估。

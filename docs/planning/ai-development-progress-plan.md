@@ -49,6 +49,7 @@
 | TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Phase 3 | P1 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | `scripts/harness/trace-archive.ps1`，Trace summary PASS |
 | TASK-019 | 准备试点项目接入包 | Phase 3 | P1 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | `scripts/create-pilot-onboarding-checklist.ps1`，试点接入指南 |
 | TASK-020 | 固化 MCP Server readiness 预检 | Phase 3 | P1 | Done | 2026-05-16 15:54 | 2026-05-16 15:57 | `scripts/harness/mcp-readiness.ps1`，真实启动阻塞条件已记录 |
+| TASK-021 | 执行真实试点接入与 MCP/CI 外部验证 | Phase 3 | P1 | Blocked | 2026-05-16 15:59 |  | 阻塞：需要试点项目路径、构建/测试命令、网络/包下载授权和外部 CI 权限 |
 
 ## 维护规则
 
