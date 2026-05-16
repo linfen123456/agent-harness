@@ -40,4 +40,4 @@
 - 项目 Harness 模板：`.harness/`
 - MCP 配置模板：`.harness/mcp/`
 - 评估规则模板：`.harness/evals/`
-- 本地 Harness 自动化脚本：`scripts/harness/`，包括状态机、Tool Registry、Eval、成本预算、Trace 归档、MCP readiness、本地持久化骨架和 Human-in-the-Loop 审批流
+- 本地 Harness 自动化脚本：`scripts/harness/`，包括状态机、Tool Registry、Eval、成本预算、Trace 归档、MCP readiness、本地持久化骨架、Human-in-the-Loop 审批流和 YAML parser readiness

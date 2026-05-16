@@ -53,6 +53,7 @@
 | TASK-021 | 执行真实试点接入与 MCP/CI 外部验证 | Phase 3 | P1 | Blocked | 2026-05-16 15:59 |  | 阻塞：需要试点项目路径、构建/测试命令、网络/包下载授权和外部 CI 权限 |
 | TASK-022 | 实现本地 Task/Run/Tool/Cost 持久化骨架 | Phase 4 | P1 | Done | 2026-05-16 16:03 | 2026-05-16 16:10 | `scripts/harness/local-store.ps1`，ADR-003，回归检查 PASS 14/0 |
 | TASK-023 | 实现本地 Human-in-the-Loop 审批流骨架 | Phase 4 | P1 | Done | 2026-05-16 16:09 | 2026-05-16 16:16 | `scripts/harness/approval-flow.ps1`，回归检查 PASS 15/0 |
+| TASK-024 | 固化正式 YAML parser 迁移 readiness 评估 | Phase 4 | P1 | Done | 2026-05-16 16:17 | 2026-05-16 16:22 | `scripts/harness/yaml-parser-readiness.ps1`，回归检查 PASS 16/0 |
 
 ## 维护规则
 

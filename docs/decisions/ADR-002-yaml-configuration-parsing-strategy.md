@@ -117,6 +117,6 @@ Migrate to a formal YAML parser when any of the following occur:
 ## Follow-up
 
 - Keep `scripts/harness/config-schema.ps1` in the baseline validation gate.
+- Keep `scripts/harness/yaml-parser-readiness.ps1` in the baseline validation gate to make formal parser migration blockers explicit.
 - Record any schema expansion in this ADR or a superseding ADR.
 - During Hardening, evaluate a formal YAML parser for the target runtime.
-

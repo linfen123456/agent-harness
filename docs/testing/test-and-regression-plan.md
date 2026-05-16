@@ -120,6 +120,7 @@
 - Prompt 模板变更。
 - Orchestrator 状态机变更。
 - Eval 规则变更。
+- YAML 配置结构或 parser 迁移策略变更。
 
 ## 发布准入
 
@@ -131,4 +132,5 @@
 - 安全用例通过。
 - 成本未异常上升。
 - 持久化完整性和幂等性通过。
+- YAML parser readiness 状态清晰，迁移阻塞项已记录。
 - 所有 Critical Eval 通过。

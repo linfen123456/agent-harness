@@ -80,6 +80,7 @@ $requiredFiles = @(
     @("scripts/harness/mcp-readiness.ps1", "MCP readiness script"),
     @("scripts/harness/local-store.ps1", "local persistence store script"),
     @("scripts/harness/approval-flow.ps1", "human approval flow script"),
+    @("scripts/harness/yaml-parser-readiness.ps1", "YAML parser readiness script"),
     @(".harness/agents/owner.md", "Owner Agent definition"),
     @(".harness/rules/development-process.md", "development process rule"),
     @(".harness/rules/coding-standard.md", "coding standard rule"),
@@ -132,6 +133,7 @@ $selfTestScripts = @(
     @{ Path = "scripts/harness/mcp-readiness.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
     @{ Path = "scripts/harness/local-store.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
     @{ Path = "scripts/harness/approval-flow.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
+    @{ Path = "scripts/harness/yaml-parser-readiness.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
     @{ Path = "scripts/harness/regression-check.ps1"; Args = @("-Root", $rootPath, "-RunId", "validate-regression-check") }
 )
 

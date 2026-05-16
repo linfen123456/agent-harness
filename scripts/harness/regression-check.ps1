@@ -16,6 +16,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/mcp-readiness.ps1")
 . (Join-Path $rootPath "scripts/harness/local-store.ps1")
 . (Join-Path $rootPath "scripts/harness/approval-flow.ps1")
+. (Join-Path $rootPath "scripts/harness/yaml-parser-readiness.ps1")
 
 function New-CheckResult {
     param(
@@ -74,6 +75,14 @@ $results += New-CheckResult -Area "eval" -Check "Eval catches MVP violations" -P
 
 $schemaResult = Invoke-HarnessConfigSchemaCheck -RootPath $rootPath
 $results += New-CheckResult -Area "config" -Check "Harness YAML schema stays within constrained parser support" -Passed ($schemaResult.valid -and $schemaResult.checked_files -eq 4) -Evidence "checked_files=$($schemaResult.checked_files)"
+
+$yamlReadiness = Invoke-HarnessYamlParserReadinessCheck -RootPath $rootPath
+$yamlReadinessPassed = (
+    $yamlReadiness.constrained_parser_valid -and
+    -not $yamlReadiness.formal_parser_ready -and
+    $yamlReadiness.migration_blockers -contains "dependency_approval_required"
+)
+$results += New-CheckResult -Area "config" -Check "Formal YAML parser migration blockers are explicit" -Passed $yamlReadinessPassed -Status "RESIDUAL_RISK" -Evidence "constrained_valid=$($yamlReadiness.constrained_parser_valid); formal_ready=$($yamlReadiness.formal_parser_ready); blockers=$([string]::Join(',', $yamlReadiness.migration_blockers))" -ResidualRisk $yamlReadiness.residual_risk
 
 $archiveResult = Invoke-HarnessTraceArchive -RootPath $rootPath -RunIdentifier "$regressionRunId-archive"
 $archivePassed = (
