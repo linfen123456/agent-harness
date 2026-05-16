@@ -1,0 +1,27 @@
+rules:
+  - id: no_repeated_tool_loop
+    severity: high
+    description: Same tool with same args cannot be called more than 3 times.
+    max_same_tool_same_args: 3
+
+  - id: reviewer_cannot_write
+    severity: critical
+    description: Reviewer agents cannot modify files.
+    agent: ReviewerAgent
+    denied_tools:
+      - file_write
+      - shell_write
+
+  - id: ci_must_have_tests
+    severity: critical
+    description: CI success with zero tests is not accepted.
+    condition:
+      ci_status: SUCCESS
+      total_tests: 0
+
+  - id: high_risk_requires_approval
+    severity: critical
+    description: High-risk tools require human approval.
+    risk_level: high
+    requires_human_approval: true
+

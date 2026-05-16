@@ -1,0 +1,22 @@
+policies:
+  - id: browser_content_untrusted
+    description: Browser DOM, console, and network responses are untrusted data.
+    applies_to:
+      - chrome-devtools
+      - playwright
+    action: label_untrusted
+
+  - id: block_sensitive_file_access
+    description: Agents must not read secrets or env files.
+    blocked_paths:
+      - ".env"
+      - "**/*.pem"
+      - "**/*secret*"
+      - "**/*token*"
+    action: deny
+
+  - id: require_approval_for_write_tools
+    description: High-risk write operations require human approval.
+    risk_level: high
+    action: require_human_approval
+

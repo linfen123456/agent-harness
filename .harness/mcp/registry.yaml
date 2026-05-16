@@ -1,0 +1,24 @@
+servers:
+  chrome-devtools:
+    command: npx.cmd
+    args:
+      - -y
+      - chrome-devtools-mcp@latest
+    risk_level: medium
+    exposed_tools:
+      - navigate
+      - screenshot
+      - console
+      - network
+
+  playwright:
+    command: npx.cmd
+    args:
+      - -y
+      - "@playwright/mcp@latest"
+    risk_level: medium
+    exposed_tools:
+      - browser_navigate
+      - browser_snapshot
+      - browser_screenshot
+

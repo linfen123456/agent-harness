@@ -1,0 +1,52 @@
+# AI 开发进度计划
+
+## 计划说明
+
+本文档是当前仓库的 AI 开发总进度计划，作为所有后续执行任务的进度事实来源。任何开发、文档、测试、回归、提交任务开始前，都必须在本文档或 `current-execution-plan.md` 中登记。
+
+时间口径：Asia/Shanghai，本地时间，格式 `YYYY-MM-DD HH:mm`。
+
+## 状态定义
+
+| 状态 | 含义 |
+| --- | --- |
+| Pending | 尚未开始 |
+| In Progress | 正在执行 |
+| Done | 已完成 |
+| Blocked | 阻塞，等待外部输入或条件 |
+
+## 总体阶段
+
+| 阶段 | 目标 | 状态 | 开始时间 | 完成时间 |
+| --- | --- | --- | --- | --- |
+| Phase 0 | 资料分析、技术调研、方案设计、文档体系和模板建设 | Done | 2026-05-16 13:00 | 2026-05-16 14:16 |
+| Phase 1 | 仓库基线、进度治理、README、校验脚本、示例变更、初始提交 | In Progress | 2026-05-16 14:16 |  |
+| Phase 2 | MVP 工程骨架：状态机、Tool Registry、MCP 配置读取、Eval 规则读取 | Pending |  |  |
+| Phase 3 | Dry Run、测试回归、质量门禁、运营看板和多项目推广准备 | Pending |  |  |
+
+## 全量任务计划
+
+| ID | 任务 | 阶段 | 优先级 | 状态 | 开始时间 | 完成时间 | 产物/记录 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TASK-000 | 原始资料分析与企业级总方案 | Phase 0 | P0 | Done | 2026-05-16 13:00 | 2026-05-16 13:17 | `docs/enterprise-agent-harness-implementation-guide.md` |
+| TASK-001 | 问题分析、技术调研、需求规格、概要/详细设计 | Phase 0 | P0 | Done | 2026-05-16 13:17 | 2026-05-16 13:23 | `docs/analysis/`, `docs/architecture/`, `docs/planning/requirements-spec.md` |
+| TASK-002 | 执行计划、任务拆解、测试回归、上线运营、ADR | Phase 0 | P0 | Done | 2026-05-16 13:23 | 2026-05-16 13:24 | `docs/planning/`, `docs/testing/`, `docs/operations/`, `docs/decisions/` |
+| TASK-003 | 创建项目级 `.harness` 模板 | Phase 0 | P0 | Done | 2026-05-16 13:24 | 2026-05-16 13:25 | `.harness/` |
+| TASK-004 | 初始化 Git 仓库并创建 `.gitignore` | Phase 1 | P0 | Done | 2026-05-16 13:25 | 2026-05-16 13:30 | `.git/`, `.gitignore` |
+| TASK-005 | 创建 AI 开发进度计划文档 | Phase 1 | P0 | Done | 2026-05-16 14:16 | 2026-05-16 14:17 | `docs/planning/ai-development-progress-plan.md` |
+| TASK-006 | 创建当前执行任务计划文档 | Phase 1 | P0 | Done | 2026-05-16 14:16 | 2026-05-16 14:17 | `docs/planning/current-execution-plan.md` |
+| TASK-007 | 创建根目录 README | Phase 1 | P0 | Done | 2026-05-16 14:17 | 2026-05-16 14:18 | `README.md` |
+| TASK-008 | 创建 Harness 完整性校验脚本 | Phase 1 | P0 | Done | 2026-05-16 14:18 | 2026-05-16 14:18 | `scripts/validate-harness.ps1` |
+| TASK-009 | 创建示例 Changes 变更目录 | Phase 1 | P0 | Done | 2026-05-16 14:18 | 2026-05-16 14:19 | `.harness/changes/example-agent-harness-init-20260516/` |
+| TASK-010 | 执行完整性校验并更新任务状态 | Phase 1 | P0 | Done | 2026-05-16 14:19 | 2026-05-16 14:20 | `scripts/validate-harness.ps1` 校验通过 |
+| TASK-011 | 创建初始 Git 提交 | Phase 1 | P0 | In Progress | 2026-05-16 14:20 |  | Git commit |
+| TASK-012 | 规划 MVP 工程骨架 | Phase 2 | P1 | Pending |  |  | 后续工程设计与实现计划 |
+| TASK-013 | 实现 MVP 工程骨架 | Phase 2 | P1 | Pending |  |  | 状态机、Registry、配置读取、Eval 读取 |
+| TASK-014 | 执行 Dry Run 和回归检查 | Phase 3 | P1 | Pending |  |  | Dry Run 记录、回归报告 |
+
+## 维护规则
+
+- 任务开始时必须将状态改为 `In Progress` 并写入开始时间。
+- 任务完成时必须将状态改为 `Done` 并写入完成时间。
+- 阻塞时必须将状态改为 `Blocked`，并在当前执行计划中记录阻塞原因。
+- 每次 Git 提交前必须确认本文档和 `current-execution-plan.md` 已更新。
