@@ -12,6 +12,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/eval-rules.ps1")
 . (Join-Path $rootPath "scripts/harness/eval-pipeline.ps1")
 . (Join-Path $rootPath "scripts/harness/context-loader.ps1")
+. (Join-Path $rootPath "scripts/harness/operations-dashboard.ps1")
 . (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
 . (Join-Path $rootPath "scripts/harness/config-schema.ps1")
 . (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
@@ -110,6 +111,16 @@ $contextPassed = (
     ($executingContext.loaded_documents | Where-Object { $_.source_path -eq "docs/architecture/detailed-design.md" -and $_.tier -eq "L3" })
 )
 $results += New-CheckResult -Area "context" -Check "Context Loader loads L1/L2/L3 with phase-specific skills" -Passed $contextPassed -Evidence "requirement_docs=$($requirementContext.loaded_documents.Count); requirement_tokens=$($requirementContext.total_estimated_tokens); executing_docs=$($executingContext.loaded_documents.Count); executing_tokens=$($executingContext.total_estimated_tokens)" -ResidualRisk "Token counts are deterministic estimates; semantic retrieval remains future work."
+
+$operationsDashboard = Invoke-HarnessOperationsDashboard -RootPath $rootPath -Limit 3
+$operationsDashboardPassed = (
+    $operationsDashboard.progress.total_tasks -ge 20 -and
+    [int]$operationsDashboard.progress.status_counts.Done -ge 1 -and
+    $operationsDashboard.blocked.count -ge 1 -and
+    ($operationsDashboard.blocked.items | Where-Object { $_.id -eq "TASK-021" }) -and
+    @($operationsDashboard.recent_changes).Count -ge 1
+)
+$results += New-CheckResult -Area "operations" -Check "Operations dashboard summarizes progress, blockers and archives" -Passed $operationsDashboardPassed -Evidence "tasks=$($operationsDashboard.progress.total_tasks); blocked=$($operationsDashboard.blocked.count); recent_changes=$(@($operationsDashboard.recent_changes).Count); recent_runs=$(@($operationsDashboard.recent_runs).Count)" -ResidualRisk "Local dashboard is not a production observability backend."
 
 $schemaResult = Invoke-HarnessConfigSchemaCheck -RootPath $rootPath
 $results += New-CheckResult -Area "config" -Check "Harness YAML schema stays within constrained parser support" -Passed ($schemaResult.valid -and $schemaResult.checked_files -eq 4) -Evidence "checked_files=$($schemaResult.checked_files)"
