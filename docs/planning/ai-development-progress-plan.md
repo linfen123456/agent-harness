@@ -41,7 +41,7 @@
 | TASK-010 | 执行完整性校验并更新任务状态 | Phase 1 | P0 | Done | 2026-05-16 14:19 | 2026-05-16 14:20 | `scripts/validate-harness.ps1` 校验通过 |
 | TASK-011 | 创建初始 Git 提交 | Phase 1 | P0 | Done | 2026-05-16 14:20 | 2026-05-16 14:21 | Commit `0053b33` |
 | TASK-012 | 规划 MVP 工程骨架 | Phase 2 | P1 | Done | 2026-05-16 14:50 | 2026-05-16 14:53 | `docs/planning/mvp-engineering-skeleton-plan.md`，变更归档 `.harness/changes/task-012-mvp-engineering-skeleton-20260516/` |
-| TASK-013 | 实现 MVP 工程骨架 | Phase 2 | P1 | Pending |  |  | 状态机、Registry、配置读取、Eval 读取 |
+| TASK-013 | 实现 MVP 工程骨架 | Phase 2 | P1 | Done | 2026-05-16 14:56 | 2026-05-16 15:03 | `scripts/harness/`，Dry Run PASS，Harness 校验通过 |
 | TASK-014 | 执行 Dry Run 和回归检查 | Phase 3 | P1 | Pending |  |  | Dry Run 记录、回归报告 |
 | TASK-015 | 创建仓库级 AGENTS.md 指令文档 | Phase 1 | P0 | Done | 2026-05-16 14:28 | 2026-05-16 14:29 | `AGENTS.md`，校验通过 |
 

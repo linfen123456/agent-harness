@@ -42,3 +42,4 @@ venv/
 output/
 playwright-report/
 test-results/
+.harness/runs/

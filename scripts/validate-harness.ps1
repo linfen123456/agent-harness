@@ -66,6 +66,11 @@ $requiredFiles = @(
     @("docs/planning/execution-plan.md", "execution plan"),
     @("docs/planning/implementation-runbook.md", "implementation runbook"),
     @("docs/testing/regression-checklist.md", "regression checklist"),
+    @("scripts/harness/state-machine.ps1", "MVP state machine script"),
+    @("scripts/harness/tool-registry.ps1", "MVP tool registry script"),
+    @("scripts/harness/mcp-config.ps1", "MVP MCP config script"),
+    @("scripts/harness/eval-rules.ps1", "MVP eval rules script"),
+    @("scripts/harness/dry-run.ps1", "MVP dry run script"),
     @(".harness/agents/owner.md", "Owner Agent definition"),
     @(".harness/rules/development-process.md", "development process rule"),
     @(".harness/rules/coding-standard.md", "coding standard rule"),
@@ -92,6 +97,7 @@ $requiredDirs = @(
     @("docs/testing", "testing docs directory"),
     @("docs/operations", "operations docs directory"),
     @("docs/decisions", "decisions docs directory"),
+    @("scripts/harness", "MVP harness scripts directory"),
     @(".harness/changes", "changes directory"),
     @(".harness/evals/datasets", "eval datasets directory"),
     @(".harness/evals/trajectory-rules", "trajectory rules directory")
@@ -105,6 +111,22 @@ Test-YamlLooksValid -RelativePath ".harness/mcp/registry.yaml" -RequiredPatterns
 Test-YamlLooksValid -RelativePath ".harness/mcp/policies.yaml" -RequiredPatterns @("policies:", "action:")
 Test-YamlLooksValid -RelativePath ".harness/evals/trajectory-rules/default-rules.yaml" -RequiredPatterns @("rules:", "severity:")
 Test-YamlLooksValid -RelativePath ".harness/evals/datasets/mvp-regression.yaml" -RequiredPatterns @("cases:", "id:")
+
+$selfTestScripts = @(
+    @{ Path = "scripts/harness/state-machine.ps1"; Args = @("-Command", "SelfTest") },
+    @{ Path = "scripts/harness/tool-registry.ps1"; Args = @("-Command", "SelfTest") },
+    @{ Path = "scripts/harness/mcp-config.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
+    @{ Path = "scripts/harness/eval-rules.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) }
+)
+
+foreach ($script in $selfTestScripts) {
+    $scriptPath = Join-Path $rootPath $script.Path
+    try {
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $scriptPath @($script.Args) | Out-Null
+    } catch {
+        $failures.Add("Self-test failed for $($script.Path): $($_.Exception.Message)")
+    }
+}
 
 if ($failures.Count -gt 0) {
     Write-Host "Harness validation failed:" -ForegroundColor Red
