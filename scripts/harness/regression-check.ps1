@@ -15,6 +15,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
 . (Join-Path $rootPath "scripts/harness/mcp-readiness.ps1")
 . (Join-Path $rootPath "scripts/harness/local-store.ps1")
+. (Join-Path $rootPath "scripts/harness/approval-flow.ps1")
 
 function New-CheckResult {
     param(
@@ -108,6 +109,23 @@ $storePassed = (
     $storeSummaryAfterSecondSeed.total_cost_micros -gt 0
 )
 $results += New-CheckResult -Area "persistence" -Check "Local Task/Run/Tool/Cost store preserves integrity and idempotency" -Passed $storePassed -Evidence "store_path=$($storeSummary.store_path); tasks=$($storeSummaryAfterSecondSeed.task_count); runs=$($storeSummaryAfterSecondSeed.run_count); tool_calls=$($storeSummaryAfterSecondSeed.tool_call_count); costs=$($storeSummaryAfterSecondSeed.cost_record_count); total_cost=$($storeSummaryAfterSecondSeed.total_cost_micros)" -ResidualRisk "Local JSONL skeleton only; transactional database behavior remains future Hardening work."
+
+$approvalRequest = New-HarnessApprovalRequest -RootPath $rootPath -RunIdentifier "$regressionRunId-approval" -TaskIdentifier "TASK-REGRESSION-APPROVAL" -Tool "shell_write" -AgentName "OwnerAgent" -Risk "high"
+$requestedApproval = Get-HarnessApprovalStatus -RootPath $rootPath -RunIdentifier "$regressionRunId-approval" -ApprovalIdentifier $approvalRequest.approval_id
+Set-HarnessApprovalDecision -RootPath $rootPath -RunIdentifier "$regressionRunId-approval" -ApprovalIdentifier $approvalRequest.approval_id -Decision "APPROVED" -ApproverName "regression-check" | Out-Null
+$approvedApproval = Get-HarnessApprovalStatus -RootPath $rootPath -RunIdentifier "$regressionRunId-approval" -ApprovalIdentifier $approvalRequest.approval_id
+$rejectedRequest = New-HarnessApprovalRequest -RootPath $rootPath -RunIdentifier "$regressionRunId-approval" -TaskIdentifier "TASK-REGRESSION-APPROVAL" -ApprovalIdentifier "approval-regression-rejected" -Tool "shell_write" -AgentName "OwnerAgent" -Risk "high"
+Set-HarnessApprovalDecision -RootPath $rootPath -RunIdentifier "$regressionRunId-approval" -ApprovalIdentifier $rejectedRequest.approval_id -Decision "REJECTED" -ApproverName "regression-check" | Out-Null
+$rejectedApproval = Get-HarnessApprovalStatus -RootPath $rootPath -RunIdentifier "$regressionRunId-approval" -ApprovalIdentifier $rejectedRequest.approval_id
+$approvalPassed = (
+    -not $requestedApproval.tool_allowed -and
+    $requestedApproval.tool_reason -eq "approval_required" -and
+    $approvedApproval.tool_allowed -and
+    $approvedApproval.tool_reason -eq "allowed" -and
+    -not $rejectedApproval.tool_allowed -and
+    $rejectedApproval.tool_reason -eq "approval_required"
+)
+$results += New-CheckResult -Area "approval" -Check "High-risk tool requires approved human decision" -Passed $approvalPassed -Evidence "requested=$($requestedApproval.tool_reason); approved=$($approvedApproval.tool_reason); rejected=$($rejectedApproval.tool_reason)" -ResidualRisk "Local approval records are not identity-backed production approvals."
 
 $failed = @($results | Where-Object { -not $_.passed })
 $verdict = if ($failed.Count -eq 0) { "PASS" } else { "FAIL" }

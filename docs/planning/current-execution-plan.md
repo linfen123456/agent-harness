@@ -28,6 +28,7 @@
 | TASK-020 | 固化 MCP Server readiness 预检 | Done | 2026-05-16 15:54 | 2026-05-16 15:57 | 已新增 `scripts/harness/mcp-readiness.ps1`；真实启动阻塞条件已记录；Harness 校验通过 Checked files 33，directories 10 |
 | TASK-021 | 执行真实试点接入与 MCP/CI 外部验证 | Blocked | 2026-05-16 15:59 |  | 阻塞：需要试点项目路径、技术栈、构建/测试命令、网络/包下载授权和外部 CI 权限 |
 | TASK-022 | 实现本地 Task/Run/Tool/Cost 持久化骨架 | Done | 2026-05-16 16:03 | 2026-05-16 16:10 | 已新增 `scripts/harness/local-store.ps1`、ADR-003 和持久化回归门禁；回归检查 PASS 14/0 |
+| TASK-023 | 实现本地 Human-in-the-Loop 审批流骨架 | Done | 2026-05-16 16:09 | 2026-05-16 16:16 | 已新增 `scripts/harness/approval-flow.ps1` 和审批流回归门禁；回归检查 PASS 15/0 |
 
 ## 执行日志
 
@@ -62,6 +63,8 @@
 | 2026-05-16 15:59 | TASK-021 标记为 Blocked：本地可自动完成任务已完成，剩余真实接入和外部验证需要用户输入或授权。 |
 | 2026-05-16 16:03 | 开始执行 TASK-022：本地 Task/Run/Tool/Cost 持久化骨架，作为可自动完成的 Hardening 切片。 |
 | 2026-05-16 16:10 | 完成 TASK-022：本地 JSONL 持久化、自检、回归门禁和 ADR-003 已完成；聚合回归 PASS 14/0。 |
+| 2026-05-16 16:09 | 开始执行 TASK-023：本地 Human-in-the-Loop 审批流骨架，验证高风险工具必须审批后才能放行。 |
+| 2026-05-16 16:16 | 完成 TASK-023：审批请求、批准/拒绝状态、Tool Registry 联动和回归门禁已完成；聚合回归 PASS 15/0。 |
 
 ## 阻塞项
 
@@ -73,4 +76,4 @@
 
 1. 等待用户提供 TASK-021 的解除条件。
 2. 获得授权后执行真实试点接入、MCP Server 启动/失败验证和外部 CI 验证。
-3. 继续 Hardening：正式 YAML parser 依赖评估、审批流骨架和更强 Eval Pipeline。
+3. 继续 Hardening：正式 YAML parser 依赖评估、更强 Eval Pipeline 和多项目模板化。
