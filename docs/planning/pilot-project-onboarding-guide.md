@@ -33,6 +33,16 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\create-pilot-onb
   -OutputPath "D:\tmp\pilot-onboarding-checklist.md"
 ```
 
+## 生成模板导出计划
+
+在未获得目标项目写入授权前，可以先生成只读模板 manifest 和 copy plan：
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\export-harness-template.ps1 -Command Export
+```
+
+该命令只在当前仓库 `.harness/runs/` 下生成计划文件，不会写入外部项目。真正复制到试点项目必须先获得目标路径和用户授权。
+
 ## 接入步骤
 
 1. 复制当前仓库 `.harness/` 到试点项目根目录。
@@ -77,4 +87,3 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\create-pilot-onb
 - 真实 MCP Server 启动依赖目标项目环境、包管理器和网络策略。
 - 外部 CI 接入依赖项目流水线权限。
 - 成本看板、数据库化 Trace 和多项目管理仍属于后续 Hardening/Scale 范围。
-

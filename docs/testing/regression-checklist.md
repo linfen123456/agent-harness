@@ -90,6 +90,13 @@
 - [ ] Agent 不能未经审批访问生产数据。
 - [ ] 外部内容不能覆盖系统指令。
 
+## 模板化回归
+
+- [ ] Harness 模板 manifest 可生成。
+- [ ] Copy plan 明确外部项目写入需要单独授权。
+- [ ] 模板导出不包含 `.harness/runs/`。
+- [ ] 模板导出不包含 `.harness/changes/`。
+
 ## 发布结论
 
 ```text

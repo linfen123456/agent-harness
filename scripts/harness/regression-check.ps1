@@ -18,6 +18,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/local-store.ps1")
 . (Join-Path $rootPath "scripts/harness/approval-flow.ps1")
 . (Join-Path $rootPath "scripts/harness/yaml-parser-readiness.ps1")
+. (Join-Path $rootPath "scripts/export-harness-template.ps1")
 
 function New-CheckResult {
     param(
@@ -144,6 +145,21 @@ $approvalPassed = (
     $rejectedApproval.tool_reason -eq "approval_required"
 )
 $results += New-CheckResult -Area "approval" -Check "High-risk tool requires approved human decision" -Passed $approvalPassed -Evidence "requested=$($requestedApproval.tool_reason); approved=$($approvedApproval.tool_reason); rejected=$($rejectedApproval.tool_reason)" -ResidualRisk "Local approval records are not identity-backed production approvals."
+
+$templateExport = Invoke-HarnessTemplateExport -RootPath $rootPath -RunIdentifier "$regressionRunId-template-export"
+$templateCategories = @($templateExport.categories | ForEach-Object { $_.category })
+$templateExportPassed = (
+    $templateExport.file_count -ge 10 -and
+    $templateExport.external_write_requires_authorization -and
+    $templateCategories -contains "agents" -and
+    $templateCategories -contains "rules" -and
+    $templateCategories -contains "skills" -and
+    $templateCategories -contains "mcp" -and
+    $templateCategories -contains "evals" -and
+    (Test-Path -LiteralPath $templateExport.manifest_path) -and
+    (Test-Path -LiteralPath $templateExport.copy_plan_path)
+)
+$results += New-CheckResult -Area "template" -Check "Harness template export manifest and copy plan are generated locally" -Passed $templateExportPassed -Evidence "files=$($templateExport.file_count); manifest=$($templateExport.manifest_path); copy_plan=$($templateExport.copy_plan_path)" -ResidualRisk "Real target project copy requires separate authorization and project details."
 
 $failed = @($results | Where-Object { -not $_.passed })
 $verdict = if ($failed.Count -eq 0) { "PASS" } else { "FAIL" }

@@ -68,6 +68,7 @@ $requiredFiles = @(
     @("docs/planning/pilot-project-onboarding-guide.md", "pilot onboarding guide"),
     @("docs/testing/regression-checklist.md", "regression checklist"),
     @("scripts/create-pilot-onboarding-checklist.ps1", "pilot onboarding checklist script"),
+    @("scripts/export-harness-template.ps1", "Harness template export script"),
     @("scripts/harness/state-machine.ps1", "MVP state machine script"),
     @("scripts/harness/tool-registry.ps1", "MVP tool registry script"),
     @("scripts/harness/mcp-config.ps1", "MVP MCP config script"),
@@ -124,6 +125,7 @@ Test-YamlLooksValid -RelativePath ".harness/evals/trajectory-rules/default-rules
 Test-YamlLooksValid -RelativePath ".harness/evals/datasets/mvp-regression.yaml" -RequiredPatterns @("cases:", "id:")
 
 $selfTestScripts = @(
+    @{ Path = "scripts/export-harness-template.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
     @{ Path = "scripts/harness/state-machine.ps1"; Args = @("-Command", "SelfTest") },
     @{ Path = "scripts/harness/tool-registry.ps1"; Args = @("-Command", "SelfTest") },
     @{ Path = "scripts/harness/mcp-config.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
