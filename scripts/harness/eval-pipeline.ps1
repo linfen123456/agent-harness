@@ -21,7 +21,8 @@ $Script:RequiredEvalCases = @(
     "persistence-integrity",
     "human-approval-required",
     "yaml-parser-readiness",
-    "mcp-readiness-blockers"
+    "mcp-readiness-blockers",
+    "context-loader-phase-skills"
 )
 
 function New-HarnessEvalPipelineViolationEvents {

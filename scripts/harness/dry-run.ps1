@@ -11,6 +11,7 @@ $rootPath = (Resolve-Path -Path $Root).Path
 . (Join-Path $rootPath "scripts/harness/tool-registry.ps1")
 . (Join-Path $rootPath "scripts/harness/mcp-config.ps1")
 . (Join-Path $rootPath "scripts/harness/eval-rules.ps1")
+. (Join-Path $rootPath "scripts/harness/context-loader.ps1")
 
 function ConvertTo-ArgsHash {
     param([hashtable]$InputArgs)
@@ -78,6 +79,17 @@ Add-DryRunEvent -Phase "CONTEXT_LOADING" -EventType "mcp_config_loaded" -Payload
     server_count = $mcpConfig.servers.Count
     policy_count = $mcpConfig.policies.Count
     browser_content_untrusted = $true
+}
+
+$contextLoad = Invoke-HarnessContextLoad -RootPath $rootPath -CurrentPhase "REQUIREMENT_ANALYSIS" -ContextTopic "planning" -Budget 24000
+Add-DryRunEvent -Phase "CONTEXT_LOADING" -EventType "context_loaded" -Payload @{
+    phase = $contextLoad.phase
+    document_count = $contextLoad.loaded_documents.Count
+    total_estimated_tokens = $contextLoad.total_estimated_tokens
+    within_budget = $contextLoad.within_budget
+    l1_count = @($contextLoad.loaded_documents | Where-Object { $_.tier -eq "L1" }).Count
+    l2_count = @($contextLoad.loaded_documents | Where-Object { $_.tier -eq "L2" }).Count
+    l3_count = @($contextLoad.loaded_documents | Where-Object { $_.tier -eq "L3" }).Count
 }
 
 $toolArgs = @{ path = "docs/README.md" }

@@ -11,6 +11,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/tool-registry.ps1")
 . (Join-Path $rootPath "scripts/harness/eval-rules.ps1")
 . (Join-Path $rootPath "scripts/harness/eval-pipeline.ps1")
+. (Join-Path $rootPath "scripts/harness/context-loader.ps1")
 . (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
 . (Join-Path $rootPath "scripts/harness/config-schema.ps1")
 . (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
@@ -82,6 +83,17 @@ $evalPipelinePassed = (
     $evalPipeline.violation_findings -ge 4
 )
 $results += New-CheckResult -Area "eval" -Check "Eval Pipeline covers MVP and Hardening cases" -Passed $evalPipelinePassed -Evidence "cases=$($evalPipeline.case_count); rules=$($evalPipeline.rule_count); findings=$($evalPipeline.violation_findings)"
+
+$requirementContext = Invoke-HarnessContextLoad -RootPath $rootPath -CurrentPhase "REQUIREMENT_ANALYSIS" -ContextTopic "planning" -Budget 24000
+$executingContext = Invoke-HarnessContextLoad -RootPath $rootPath -CurrentPhase "EXECUTING" -ContextTopic "architecture" -Budget 24000
+$contextPassed = (
+    $requirementContext.within_budget -and
+    $executingContext.within_budget -and
+    ($requirementContext.loaded_documents | Where-Object { $_.source_path -eq ".harness/skills/request-analysis/SKILL.md" -and $_.tier -eq "L2" }) -and
+    ($executingContext.loaded_documents | Where-Object { $_.source_path -eq ".harness/skills/coding/SKILL.md" -and $_.tier -eq "L2" }) -and
+    ($executingContext.loaded_documents | Where-Object { $_.source_path -eq "docs/architecture/detailed-design.md" -and $_.tier -eq "L3" })
+)
+$results += New-CheckResult -Area "context" -Check "Context Loader loads L1/L2/L3 with phase-specific skills" -Passed $contextPassed -Evidence "requirement_docs=$($requirementContext.loaded_documents.Count); requirement_tokens=$($requirementContext.total_estimated_tokens); executing_docs=$($executingContext.loaded_documents.Count); executing_tokens=$($executingContext.total_estimated_tokens)" -ResidualRisk "Token counts are deterministic estimates; semantic retrieval remains future work."
 
 $schemaResult = Invoke-HarnessConfigSchemaCheck -RootPath $rootPath
 $results += New-CheckResult -Area "config" -Check "Harness YAML schema stays within constrained parser support" -Passed ($schemaResult.valid -and $schemaResult.checked_files -eq 4) -Evidence "checked_files=$($schemaResult.checked_files)"

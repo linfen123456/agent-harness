@@ -63,6 +63,15 @@
 - [ ] 正式 YAML parser 迁移阻塞项必须显式记录。
 - [ ] 未获得依赖、许可证、安全和 CI 验证条件前不得声称正式 parser ready。
 
+## 上下文回归
+
+- [ ] Context Loader 固定加载 L1 流程、安全和项目事实源。
+- [ ] 需求阶段加载 `request-analysis` Skill。
+- [ ] 编码阶段加载 `coding` Skill。
+- [ ] 评审阶段加载 `expert-review` Skill。
+- [ ] L3 文档必须带来源路径、原因和 Token 估算。
+- [ ] 敏感路径和 `.harness/runs/` 不允许进入上下文。
+
 ## 成本回归
 
 - [ ] 单任务 Token 可统计。

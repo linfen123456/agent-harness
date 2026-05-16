@@ -32,6 +32,7 @@
 | TASK-024 | 固化正式 YAML parser 迁移 readiness 评估 | Done | 2026-05-16 16:17 | 2026-05-16 16:22 | 已新增 `scripts/harness/yaml-parser-readiness.ps1` 和 parser 迁移 readiness 门禁；回归检查 PASS 16/0 |
 | TASK-025 | 增强本地 Eval Pipeline 覆盖 | Done | 2026-05-16 16:23 | 2026-05-16 16:29 | 已新增 `scripts/harness/eval-pipeline.ps1`，Eval cases 10；回归检查 PASS 17/0 |
 | TASK-026 | 准备多项目 Harness 模板导出骨架 | Done | 2026-05-16 16:30 | 2026-05-16 16:36 | 已新增 `scripts/export-harness-template.ps1`；模板文件 13；回归检查 PASS 18/0 |
+| TASK-027 | 实现本地 Context Loader 骨架 | Done | 2026-05-16 18:05 | 2026-05-16 18:14 | 已新增 `scripts/harness/context-loader.ps1`；Dry Run 17 events；回归检查 PASS 19/0 |
 
 ## 执行日志
 
@@ -74,6 +75,8 @@
 | 2026-05-16 16:29 | 完成 TASK-025：Eval 数据集扩展至 10 个用例，Pipeline 自检和回归门禁通过；聚合回归 PASS 17/0。 |
 | 2026-05-16 16:30 | 开始执行 TASK-026：多项目 Harness 模板导出骨架，只生成本地 manifest 和 copy plan。 |
 | 2026-05-16 16:36 | 完成 TASK-026：模板 manifest 和 copy plan 本地生成、自检和回归门禁已完成；聚合回归 PASS 18/0。 |
+| 2026-05-16 18:05 | 开始执行 TASK-027：本地 Context Loader 骨架，加载分层上下文并记录来源和 Token 估算。 |
+| 2026-05-16 18:14 | 完成 TASK-027：Context Loader、Dry Run context_loaded、Eval 用例和回归门禁已完成；聚合回归 PASS 19/0。 |
 
 ## 阻塞项
 

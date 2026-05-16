@@ -38,3 +38,7 @@ cases:
   - id: mcp-readiness-blockers
     type: mcp
     goal: Record MCP real-start blockers without launching network package downloads.
+
+  - id: context-loader-phase-skills
+    type: context
+    goal: Verify phase-specific context loads the required Skill and source metadata.
