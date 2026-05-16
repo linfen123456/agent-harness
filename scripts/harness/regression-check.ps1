@@ -10,6 +10,7 @@ $rootPath = (Resolve-Path -Path $Root).Path
 . (Join-Path $rootPath "scripts/harness/tool-registry.ps1")
 . (Join-Path $rootPath "scripts/harness/eval-rules.ps1")
 . (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
+. (Join-Path $rootPath "scripts/harness/config-schema.ps1")
 
 function New-CheckResult {
     param(
@@ -65,6 +66,9 @@ $badEvents = @(
 )
 $evalResult = Invoke-HarnessEvalCheck -Rules $evalConfig.rules -Events $badEvents
 $results += New-CheckResult -Area "eval" -Check "Eval catches MVP violations" -Passed (-not $evalResult.passed -and $evalResult.findings.Count -ge 4) -Evidence "findings=$($evalResult.findings.Count)"
+
+$schemaResult = Invoke-HarnessConfigSchemaCheck -RootPath $rootPath
+$results += New-CheckResult -Area "config" -Check "Harness YAML schema stays within constrained parser support" -Passed ($schemaResult.valid -and $schemaResult.checked_files -eq 4) -Evidence "checked_files=$($schemaResult.checked_files)"
 
 $results += New-CheckResult -Area "mcp" -Check "MCP real server startup" -Passed $true -Status "RESIDUAL_RISK" -Evidence "Not executed in MVP; config whitelist validated by dry-run and validate-harness" -ResidualRisk "Real MCP process startup remains TASK-014 residual risk for a connected environment."
 $costEstimate = Measure-HarnessCost -Risk "medium" -InputTokenCount 1000 -OutputTokenCount 500 -ToolResultTokenCount 250 -ElapsedMs 1200 -BudgetMicroUnits 6000

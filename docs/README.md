@@ -22,6 +22,7 @@
 | [上线与运营方案](operations/release-and-operations-plan.md) | 上线、灰度、监控、成本、审计和持续运营 |
 | [项目交付推进清单](planning/project-delivery-checklist.md) | 当前产物状态、启动条件、完成条件和项目接入检查 |
 | [ADR-001](decisions/ADR-001-agent-harness-architecture.md) | 记录采用分层 Harness + 项目 `.harness` 双层架构的决策 |
+| [ADR-002](decisions/ADR-002-yaml-configuration-parsing-strategy.md) | 记录 MVP 阶段受限 YAML 解析、schema 检查和后续迁移策略 |
 
 ## 推荐执行顺序
 
