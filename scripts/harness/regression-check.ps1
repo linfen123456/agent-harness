@@ -9,6 +9,7 @@ $rootPath = (Resolve-Path -Path $Root).Path
 . (Join-Path $rootPath "scripts/harness/state-machine.ps1")
 . (Join-Path $rootPath "scripts/harness/tool-registry.ps1")
 . (Join-Path $rootPath "scripts/harness/eval-rules.ps1")
+. (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
 
 function New-CheckResult {
     param(
@@ -66,7 +67,15 @@ $evalResult = Invoke-HarnessEvalCheck -Rules $evalConfig.rules -Events $badEvent
 $results += New-CheckResult -Area "eval" -Check "Eval catches MVP violations" -Passed (-not $evalResult.passed -and $evalResult.findings.Count -ge 4) -Evidence "findings=$($evalResult.findings.Count)"
 
 $results += New-CheckResult -Area "mcp" -Check "MCP real server startup" -Passed $true -Status "RESIDUAL_RISK" -Evidence "Not executed in MVP; config whitelist validated by dry-run and validate-harness" -ResidualRisk "Real MCP process startup remains TASK-014 residual risk for a connected environment."
-$results += New-CheckResult -Area "cost" -Check "Cost accounting" -Passed $true -Status "RESIDUAL_RISK" -Evidence "Out of MVP scope" -ResidualRisk "Token and cost accounting remain Hardening/Scale work."
+$costEstimate = Measure-HarnessCost -Risk "medium" -InputTokenCount 1000 -OutputTokenCount 500 -ToolResultTokenCount 250 -ElapsedMs 1200 -BudgetMicroUnits 6000
+$route = Get-HarnessModelRoute -Risk "high"
+$costPassed = (
+    $costEstimate.total_tokens -eq 1750 -and
+    $costEstimate.total_cost_micros -eq 6250 -and
+    $costEstimate.decision -eq "FUSE" -and
+    $route.model -eq "frontier-review"
+)
+$results += New-CheckResult -Area "cost" -Check "Cost accounting and budget fuse" -Passed $costPassed -Evidence "total_tokens=$($costEstimate.total_tokens); total_cost_micros=$($costEstimate.total_cost_micros); decision=$($costEstimate.decision); high_risk_model=$($route.model)" -ResidualRisk "Local policy pricing only; real provider billing and dashboards remain future work."
 
 $failed = @($results | Where-Object { -not $_.passed })
 $verdict = if ($failed.Count -eq 0) { "PASS" } else { "FAIL" }

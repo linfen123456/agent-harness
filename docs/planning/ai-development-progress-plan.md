@@ -44,6 +44,7 @@
 | TASK-013 | 实现 MVP 工程骨架 | Phase 2 | P1 | Done | 2026-05-16 14:56 | 2026-05-16 15:03 | `scripts/harness/`，Dry Run PASS，Harness 校验通过 |
 | TASK-014 | 执行 Dry Run 和回归检查 | Phase 3 | P1 | Done | 2026-05-16 15:17 | 2026-05-16 15:22 | Dry Run PASS，回归检查 PASS，Harness 校验通过 |
 | TASK-015 | 创建仓库级 AGENTS.md 指令文档 | Phase 1 | P0 | Done | 2026-05-16 14:28 | 2026-05-16 14:29 | `AGENTS.md`，校验通过 |
+| TASK-016 | 实现成本统计、预算熔断和模型路由骨架 | Phase 3 | P1 | Done | 2026-05-16 15:29 | 2026-05-16 15:32 | `scripts/harness/cost-budget.ps1`，回归检查 PASS，Harness 校验通过 |
 
 ## 维护规则
 
