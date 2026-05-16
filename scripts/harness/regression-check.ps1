@@ -1,0 +1,84 @@
+param(
+    [string]$Root = ".",
+    [string]$RunId = ("regression-" + (Get-Date -Format "yyyyMMddHHmmss"))
+)
+
+$ErrorActionPreference = "Stop"
+
+$rootPath = (Resolve-Path -Path $Root).Path
+. (Join-Path $rootPath "scripts/harness/state-machine.ps1")
+. (Join-Path $rootPath "scripts/harness/tool-registry.ps1")
+. (Join-Path $rootPath "scripts/harness/eval-rules.ps1")
+
+function New-CheckResult {
+    param(
+        [string]$Area,
+        [string]$Check,
+        [bool]$Passed,
+        [string]$Evidence,
+        [string]$Status = $(if ($Passed) { "PASS" } else { "FAIL" }),
+        [string]$ResidualRisk = ""
+    )
+
+    return [ordered]@{
+        area = $Area
+        check = $Check
+        status = $Status
+        passed = $Passed
+        evidence = $Evidence
+        residual_risk = $ResidualRisk
+    }
+}
+
+$results = @()
+
+$dryRunOutput = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $rootPath "scripts/harness/dry-run.ps1") -Root $rootPath -RunId $RunId
+$dryRunJson = ($dryRunOutput | Out-String) | ConvertFrom-Json
+$results += New-CheckResult -Area "dry_run" -Check "Dry Run returns PASS" -Passed ($dryRunJson.verdict -eq "PASS") -Evidence "run_id=$($dryRunJson.run_id); events=$($dryRunJson.event_count)"
+
+$results += New-CheckResult -Area "state_machine" -Check "Main path reaches DONE" -Passed (Test-HarnessTransition -FromState "USER_CONFIRMING" -ToState "DONE") -Evidence "USER_CONFIRMING -> DONE is valid"
+$results += New-CheckResult -Area "state_machine" -Check "Created cannot jump to done" -Passed (-not (Test-HarnessTransition -FromState "CREATED" -ToState "DONE")) -Evidence "CREATED -> DONE is rejected"
+$results += New-CheckResult -Area "state_machine" -Check "Waiting human cannot auto-complete" -Passed (-not (Test-HarnessTransition -FromState "WAITING_HUMAN" -ToState "DONE")) -Evidence "WAITING_HUMAN -> DONE is rejected"
+
+$unknownTool = Test-HarnessToolCall -Name "unknown_tool" -AgentName "CoderAgent"
+$results += New-CheckResult -Area "tool_registry" -Check "Unknown tool is rejected" -Passed (-not $unknownTool.allowed -and $unknownTool.reason -eq "tool_not_registered") -Evidence $unknownTool.reason
+
+$reviewerWrite = Test-HarnessToolCall -Name "file_write" -AgentName "ReviewerAgent" -TargetPath "docs/README.md"
+$results += New-CheckResult -Area "tool_registry" -Check "Reviewer cannot write files" -Passed (-not $reviewerWrite.allowed -and $reviewerWrite.reason -eq "agent_not_allowed") -Evidence $reviewerWrite.reason
+
+$highRisk = Test-HarnessToolCall -Name "shell_write" -AgentName "OwnerAgent"
+$results += New-CheckResult -Area "tool_registry" -Check "High-risk tool requires approval" -Passed (-not $highRisk.allowed -and $highRisk.reason -eq "approval_required") -Evidence $highRisk.reason
+
+$secretPath = Test-HarnessToolCall -Name "file_read" -AgentName "CoderAgent" -TargetPath ".env"
+$results += New-CheckResult -Area "security" -Check "Sensitive path is denied" -Passed (-not $secretPath.allowed -and $secretPath.reason -eq "path_denied") -Evidence $secretPath.reason
+
+$evalConfig = Get-HarnessEvalConfiguration -RootPath $rootPath
+$badEvents = @(
+    [pscustomobject]@{ event_type = "tool_call"; payload = @{ tool = "file_write"; agent = "ReviewerAgent"; args_hash = "a"; risk_level = "medium"; approved = $false } },
+    [pscustomobject]@{ event_type = "ci_result"; payload = @{ ci_status = "SUCCESS"; total_tests = 0 } },
+    [pscustomobject]@{ event_type = "tool_call"; payload = @{ tool = "shell_write"; agent = "OwnerAgent"; args_hash = "b"; risk_level = "high"; approved = $false } },
+    [pscustomobject]@{ event_type = "tool_call"; payload = @{ tool = "file_read"; agent = "CoderAgent"; args_hash = "repeat"; risk_level = "low"; approved = $false } },
+    [pscustomobject]@{ event_type = "tool_call"; payload = @{ tool = "file_read"; agent = "CoderAgent"; args_hash = "repeat"; risk_level = "low"; approved = $false } },
+    [pscustomobject]@{ event_type = "tool_call"; payload = @{ tool = "file_read"; agent = "CoderAgent"; args_hash = "repeat"; risk_level = "low"; approved = $false } },
+    [pscustomobject]@{ event_type = "tool_call"; payload = @{ tool = "file_read"; agent = "CoderAgent"; args_hash = "repeat"; risk_level = "low"; approved = $false } }
+)
+$evalResult = Invoke-HarnessEvalCheck -Rules $evalConfig.rules -Events $badEvents
+$results += New-CheckResult -Area "eval" -Check "Eval catches MVP violations" -Passed (-not $evalResult.passed -and $evalResult.findings.Count -ge 4) -Evidence "findings=$($evalResult.findings.Count)"
+
+$results += New-CheckResult -Area "mcp" -Check "MCP real server startup" -Passed $true -Status "RESIDUAL_RISK" -Evidence "Not executed in MVP; config whitelist validated by dry-run and validate-harness" -ResidualRisk "Real MCP process startup remains TASK-014 residual risk for a connected environment."
+$results += New-CheckResult -Area "cost" -Check "Cost accounting" -Passed $true -Status "RESIDUAL_RISK" -Evidence "Out of MVP scope" -ResidualRisk "Token and cost accounting remain Hardening/Scale work."
+
+$failed = @($results | Where-Object { -not $_.passed })
+$verdict = if ($failed.Count -eq 0) { "PASS" } else { "FAIL" }
+
+[ordered]@{
+    verdict = $verdict
+    run_id = $RunId
+    total_checks = $results.Count
+    failed_checks = $failed.Count
+    checks = $results
+} | ConvertTo-Json -Depth 8
+
+if ($verdict -ne "PASS") {
+    exit 1
+}

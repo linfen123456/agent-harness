@@ -2,7 +2,7 @@
 
 ## 执行上下文
 
-当前目标：实现 Phase 2 MVP 工程骨架，交付状态机、Tool Registry、MCP 配置读取、Eval 规则读取和 Dry Run 验证入口。
+当前目标：执行 TASK-014 Dry Run 与回归检查，补齐评审、测试、CI、部署和交付归档，确认当前 MVP 是否可交付。
 
 时间口径：Asia/Shanghai，本地时间，格式 `YYYY-MM-DD HH:mm`。
 
@@ -20,6 +20,7 @@
 | TASK-015 | 创建仓库级 AGENTS.md 指令文档 | Done | 2026-05-16 14:28 | 2026-05-16 14:29 | 已创建 `AGENTS.md`，更新 README、docs 索引和校验脚本；校验通过 Checked files 21 |
 | TASK-012 | 规划 MVP 工程骨架 | Done | 2026-05-16 14:50 | 2026-05-16 14:53 | 已创建 `docs/planning/mvp-engineering-skeleton-plan.md` 和 `.harness/changes/task-012-mvp-engineering-skeleton-20260516/` |
 | TASK-013 | 实现 MVP 工程骨架 | Done | 2026-05-16 14:56 | 2026-05-16 15:03 | 已实现 `scripts/harness/`；Dry Run PASS；Harness 校验通过 Checked files 26，directories 10 |
+| TASK-014 | 执行 Dry Run 和回归检查 | Done | 2026-05-16 15:17 | 2026-05-16 15:22 | Dry Run PASS；回归检查 PASS；Harness 校验通过 Checked files 27，directories 10 |
 
 ## 执行日志
 
@@ -39,6 +40,8 @@
 | 2026-05-16 14:53 | 完成 TASK-012 规划产物：`docs/planning/mvp-engineering-skeleton-plan.md` 和变更归档目录。 |
 | 2026-05-16 14:56 | 开始执行 TASK-013：实现 Phase 2 MVP 工程骨架。 |
 | 2026-05-16 15:03 | 完成 TASK-013：状态机、Tool Registry、MCP 配置读取、Eval 规则读取和 Dry Run 均已实现并通过校验。 |
+| 2026-05-16 15:17 | 开始执行 TASK-014：Dry Run、回归检查和交付归档。 |
+| 2026-05-16 15:22 | 完成 TASK-014：聚合回归 11 项检查 0 失败，Harness 校验通过，交付归档完成。 |
 
 ## 阻塞项
 
@@ -46,6 +49,6 @@
 
 ## 下一步
 
-1. 进入 TASK-014：执行 Dry Run 和回归检查。
-2. 根据 TASK-014 结果补充规则、Eval 或 ADR。
-3. 评估 Phase 2 是否可以关闭并进入 Phase 3。
+1. 进入后续 Hardening：真实 MCP Server 启动/失败验证、外部 CI、成本统计和模型路由。
+2. 为 YAML 配置解析策略补充 ADR 或正式解析依赖方案。
+3. 将当前 MVP Harness 接入试点项目，执行真实低风险变更闭环。

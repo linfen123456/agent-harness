@@ -71,6 +71,7 @@ $requiredFiles = @(
     @("scripts/harness/mcp-config.ps1", "MVP MCP config script"),
     @("scripts/harness/eval-rules.ps1", "MVP eval rules script"),
     @("scripts/harness/dry-run.ps1", "MVP dry run script"),
+    @("scripts/harness/regression-check.ps1", "MVP regression check script"),
     @(".harness/agents/owner.md", "Owner Agent definition"),
     @(".harness/rules/development-process.md", "development process rule"),
     @(".harness/rules/coding-standard.md", "coding standard rule"),
@@ -116,7 +117,8 @@ $selfTestScripts = @(
     @{ Path = "scripts/harness/state-machine.ps1"; Args = @("-Command", "SelfTest") },
     @{ Path = "scripts/harness/tool-registry.ps1"; Args = @("-Command", "SelfTest") },
     @{ Path = "scripts/harness/mcp-config.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
-    @{ Path = "scripts/harness/eval-rules.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) }
+    @{ Path = "scripts/harness/eval-rules.ps1"; Args = @("-Command", "SelfTest", "-Root", $rootPath) },
+    @{ Path = "scripts/harness/regression-check.ps1"; Args = @("-Root", $rootPath, "-RunId", "validate-regression-check") }
 )
 
 foreach ($script in $selfTestScripts) {
