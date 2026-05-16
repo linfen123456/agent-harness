@@ -2,7 +2,7 @@
 
 ## 执行上下文
 
-当前目标：建立 AI 开发进度治理文档，并继续完成仓库基线任务，包括根 README、完整性校验脚本、示例 Changes、校验执行和初始 Git 提交。
+当前目标：补强仓库级 Agent 协作入口，创建 `AGENTS.md`，确保后续 AI 进入仓库后能先读取进度计划、遵守 `.harness` 规则并维护任务状态。
 
 时间口径：Asia/Shanghai，本地时间，格式 `YYYY-MM-DD HH:mm`。
 
@@ -17,6 +17,7 @@
 | TASK-009 | 创建示例 Changes 变更目录 | Done | 2026-05-16 14:18 | 2026-05-16 14:19 | 已创建 `.harness/changes/example-agent-harness-init-20260516/` |
 | TASK-010 | 执行完整性校验并更新任务状态 | Done | 2026-05-16 14:19 | 2026-05-16 14:20 | 校验通过：Checked files 20，directories 9 |
 | TASK-011 | 创建初始 Git 提交 | Done | 2026-05-16 14:20 | 2026-05-16 14:21 | 已创建初始提交 `0053b33` |
+| TASK-015 | 创建仓库级 AGENTS.md 指令文档 | Done | 2026-05-16 14:28 | 2026-05-16 14:29 | 已创建 `AGENTS.md`，更新 README、docs 索引和校验脚本；校验通过 Checked files 21 |
 
 ## 执行日志
 
@@ -30,6 +31,8 @@
 | 2026-05-16 14:19 | 首次校验失败，原因是 PowerShell 字符串中 `$Description:` 解析为非法变量引用；已修复为 `${Description}:`。 |
 | 2026-05-16 14:20 | Harness 完整性校验通过，开始创建初始 Git 提交。 |
 | 2026-05-16 14:21 | 初始 Git 提交完成：`0053b33 docs: add enterprise agent harness blueprint`。 |
+| 2026-05-16 14:28 | 开始补强仓库级 Agent 协作入口，创建 `AGENTS.md`。 |
+| 2026-05-16 14:29 | 完成 `AGENTS.md`，并纳入 README、docs 索引和校验脚本；Harness 校验通过。 |
 
 ## 阻塞项
 

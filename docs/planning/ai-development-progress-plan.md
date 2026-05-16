@@ -43,6 +43,7 @@
 | TASK-012 | 规划 MVP 工程骨架 | Phase 2 | P1 | Pending |  |  | 后续工程设计与实现计划 |
 | TASK-013 | 实现 MVP 工程骨架 | Phase 2 | P1 | Pending |  |  | 状态机、Registry、配置读取、Eval 读取 |
 | TASK-014 | 执行 Dry Run 和回归检查 | Phase 3 | P1 | Pending |  |  | Dry Run 记录、回归报告 |
+| TASK-015 | 创建仓库级 AGENTS.md 指令文档 | Phase 1 | P0 | Done | 2026-05-16 14:28 | 2026-05-16 14:29 | `AGENTS.md`，校验通过 |
 
 ## 维护规则
 

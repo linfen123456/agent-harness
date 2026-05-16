@@ -58,6 +58,7 @@ function Test-YamlLooksValid {
 }
 
 $requiredFiles = @(
+    @("AGENTS.md", "Agent operating guide"),
     @("README.md", "root README"),
     @("docs/README.md", "docs index"),
     @("docs/planning/ai-development-progress-plan.md", "AI progress plan"),

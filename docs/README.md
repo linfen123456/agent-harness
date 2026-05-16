@@ -6,6 +6,7 @@
 
 | 文档 | 用途 |
 | --- | --- |
+| [Agent 操作指南](../AGENTS.md) | 仓库级 AI Agent 必读规则、进度维护、Git 和安全边界 |
 | [总方案](enterprise-agent-harness-implementation-guide.md) | 两篇文章的综合解读和企业级落地总览 |
 | [问题分析与目标](analysis/problem-analysis.md) | 明确为什么要建设 Agent Harness、解决哪些问题 |
 | [技术调研](analysis/technical-research.md) | 对 Harness、MCP、Agent 编排、评估和可观测方案做技术选型 |
