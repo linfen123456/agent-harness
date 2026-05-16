@@ -47,6 +47,7 @@
 | TASK-016 | 实现成本统计、预算熔断和模型路由骨架 | Phase 3 | P1 | Done | 2026-05-16 15:29 | 2026-05-16 15:32 | `scripts/harness/cost-budget.ps1`，回归检查 PASS，Harness 校验通过 |
 | TASK-017 | 固化 YAML 配置解析策略 | Phase 3 | P1 | Done | 2026-05-16 15:36 | 2026-05-16 15:40 | `docs/decisions/ADR-002-yaml-configuration-parsing-strategy.md`，schema 检查 PASS |
 | TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Phase 3 | P1 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | `scripts/harness/trace-archive.ps1`，Trace summary PASS |
+| TASK-019 | 准备试点项目接入包 | Phase 3 | P1 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | `scripts/create-pilot-onboarding-checklist.ps1`，试点接入指南 |
 
 ## 维护规则
 

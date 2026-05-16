@@ -2,7 +2,7 @@
 
 ## 执行上下文
 
-当前目标：执行 TASK-018，实现本地 Trace 和成本记录归档骨架，把运行事件与成本估算沉淀为可审计 summary。
+当前目标：执行 TASK-019，准备试点项目接入包，提供可复制的接入清单脚本和试点接入指南。
 
 时间口径：Asia/Shanghai，本地时间，格式 `YYYY-MM-DD HH:mm`。
 
@@ -24,6 +24,7 @@
 | TASK-016 | 实现成本统计、预算熔断和模型路由骨架 | Done | 2026-05-16 15:29 | 2026-05-16 15:32 | 已新增 `scripts/harness/cost-budget.ps1`；回归检查 PASS；Harness 校验通过 Checked files 28，directories 10 |
 | TASK-017 | 固化 YAML 配置解析策略 | Done | 2026-05-16 15:36 | 2026-05-16 15:40 | 已新增 ADR-002 和 `scripts/harness/config-schema.ps1`；回归检查 PASS；Harness 校验通过 Checked files 29，directories 10 |
 | TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | 已新增 `scripts/harness/trace-archive.ps1`；回归检查 PASS；Harness 校验通过 Checked files 30，directories 10 |
+| TASK-019 | 准备试点项目接入包 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | 已新增 `scripts/create-pilot-onboarding-checklist.ps1` 和试点接入指南；Harness 校验通过 Checked files 32，directories 10 |
 
 ## 执行日志
 
@@ -51,6 +52,8 @@
 | 2026-05-16 15:40 | 完成 TASK-017：YAML 解析策略 ADR 和 schema 检查已接入回归门禁。 |
 | 2026-05-16 15:42 | 开始执行 TASK-018：本地 Trace 和成本记录归档骨架。 |
 | 2026-05-16 15:46 | 完成 TASK-018：本地 Trace 和成本归档 summary 已接入回归门禁。 |
+| 2026-05-16 15:48 | 开始执行 TASK-019：试点项目接入包。 |
+| 2026-05-16 15:52 | 完成 TASK-019：试点接入清单脚本和指南已纳入基线校验。 |
 
 ## 阻塞项
 
@@ -58,6 +61,6 @@
 
 ## 下一步
 
-1. 进入后续 Hardening：真实 MCP Server 启动/失败验证、外部 CI 和数据库化 Trace/成本记录。
-2. 将当前 MVP Harness 接入试点项目，执行真实低风险变更闭环。
+1. 等待用户提供真实试点项目路径、技术栈、构建命令和测试命令后执行接入。
+2. 进入后续 Hardening：真实 MCP Server 启动/失败验证、外部 CI 和数据库化 Trace/成本记录。
 3. 在目标运行时明确后评估正式 YAML parser 依赖。
