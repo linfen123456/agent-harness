@@ -16,7 +16,7 @@
 | TASK-008 | 创建 Harness 完整性校验脚本 | Done | 2026-05-16 14:18 | 2026-05-16 14:18 | 已创建 `scripts/validate-harness.ps1` |
 | TASK-009 | 创建示例 Changes 变更目录 | Done | 2026-05-16 14:18 | 2026-05-16 14:19 | 已创建 `.harness/changes/example-agent-harness-init-20260516/` |
 | TASK-010 | 执行完整性校验并更新任务状态 | Done | 2026-05-16 14:19 | 2026-05-16 14:20 | 校验通过：Checked files 20，directories 9 |
-| TASK-011 | 创建初始 Git 提交 | In Progress | 2026-05-16 14:20 |  | 执行 `git add .` 和初始提交 |
+| TASK-011 | 创建初始 Git 提交 | Done | 2026-05-16 14:20 | 2026-05-16 14:21 | 已创建初始提交 `0053b33` |
 
 ## 执行日志
 
@@ -29,6 +29,7 @@
 | 2026-05-16 14:19 | 完成示例 Changes 目录，开始执行 Harness 完整性校验。 |
 | 2026-05-16 14:19 | 首次校验失败，原因是 PowerShell 字符串中 `$Description:` 解析为非法变量引用；已修复为 `${Description}:`。 |
 | 2026-05-16 14:20 | Harness 完整性校验通过，开始创建初始 Git 提交。 |
+| 2026-05-16 14:21 | 初始 Git 提交完成：`0053b33 docs: add enterprise agent harness blueprint`。 |
 
 ## 阻塞项
 
@@ -36,9 +37,6 @@
 
 ## 下一步
 
-1. 完成进度计划文档和当前执行计划文档。
-2. 创建根目录 README。
-3. 创建 Harness 完整性校验脚本。
-4. 创建示例 Changes 目录。
-5. 执行校验并更新任务状态。
-6. 创建初始 Git 提交。
+1. 规划 Phase 2 MVP 工程骨架。
+2. 实现状态机、Tool Registry、MCP 配置读取和 Eval 规则读取。
+3. 执行 Dry Run 和回归检查。
