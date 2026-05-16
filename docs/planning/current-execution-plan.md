@@ -2,7 +2,7 @@
 
 ## 执行上下文
 
-当前目标：执行 TASK-019，准备试点项目接入包，提供可复制的接入清单脚本和试点接入指南。
+当前目标：执行 TASK-020，固化 MCP Server readiness 预检，明确本地可检查项和需要外部网络/包权限的阻塞条件。
 
 时间口径：Asia/Shanghai，本地时间，格式 `YYYY-MM-DD HH:mm`。
 
@@ -25,6 +25,7 @@
 | TASK-017 | 固化 YAML 配置解析策略 | Done | 2026-05-16 15:36 | 2026-05-16 15:40 | 已新增 ADR-002 和 `scripts/harness/config-schema.ps1`；回归检查 PASS；Harness 校验通过 Checked files 29，directories 10 |
 | TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | 已新增 `scripts/harness/trace-archive.ps1`；回归检查 PASS；Harness 校验通过 Checked files 30，directories 10 |
 | TASK-019 | 准备试点项目接入包 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | 已新增 `scripts/create-pilot-onboarding-checklist.ps1` 和试点接入指南；Harness 校验通过 Checked files 32，directories 10 |
+| TASK-020 | 固化 MCP Server readiness 预检 | Done | 2026-05-16 15:54 | 2026-05-16 15:57 | 已新增 `scripts/harness/mcp-readiness.ps1`；真实启动阻塞条件已记录；Harness 校验通过 Checked files 33，directories 10 |
 
 ## 执行日志
 
@@ -54,6 +55,8 @@
 | 2026-05-16 15:46 | 完成 TASK-018：本地 Trace 和成本归档 summary 已接入回归门禁。 |
 | 2026-05-16 15:48 | 开始执行 TASK-019：试点项目接入包。 |
 | 2026-05-16 15:52 | 完成 TASK-019：试点接入清单脚本和指南已纳入基线校验。 |
+| 2026-05-16 15:54 | 开始执行 TASK-020：MCP Server readiness 预检。 |
+| 2026-05-16 15:57 | 完成 TASK-020：MCP readiness 预检已接入回归门禁，真实启动需网络/包下载审批。 |
 
 ## 阻塞项
 
@@ -62,5 +65,5 @@
 ## 下一步
 
 1. 等待用户提供真实试点项目路径、技术栈、构建命令和测试命令后执行接入。
-2. 进入后续 Hardening：真实 MCP Server 启动/失败验证、外部 CI 和数据库化 Trace/成本记录。
-3. 在目标运行时明确后评估正式 YAML parser 依赖。
+2. 若用户批准网络/包下载，执行真实 MCP Server 启动/失败验证。
+3. 后续 Hardening：外部 CI、数据库化 Trace/成本记录和正式 YAML parser 依赖评估。

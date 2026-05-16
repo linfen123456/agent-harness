@@ -13,6 +13,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
 . (Join-Path $rootPath "scripts/harness/config-schema.ps1")
 . (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
+. (Join-Path $rootPath "scripts/harness/mcp-readiness.ps1")
 
 function New-CheckResult {
     param(
@@ -81,7 +82,10 @@ $archivePassed = (
 )
 $results += New-CheckResult -Area "trace" -Check "Trace and cost archive summary is generated" -Passed $archivePassed -Evidence "summary_path=$($archiveResult.summary_path); events=$($archiveResult.event_count); cost=$($archiveResult.total_cost_micros)"
 
-$results += New-CheckResult -Area "mcp" -Check "MCP real server startup" -Passed $true -Status "RESIDUAL_RISK" -Evidence "Not executed in MVP; config whitelist validated by dry-run and validate-harness" -ResidualRisk "Real MCP process startup remains TASK-014 residual risk for a connected environment."
+$mcpReadiness = Invoke-HarnessMcpReadinessCheck -RootPath $rootPath
+$mcpReadinessPassed = ($mcpReadiness.ready_for_config_use -and -not $mcpReadiness.real_start_verified -and $mcpReadiness.real_start_requires_approval)
+$blockedSummary = ($mcpReadiness.servers | ForEach-Object { "$($_.name):$([string]::Join(',', $_.blocked_reasons))" }) -join "; "
+$results += New-CheckResult -Area "mcp" -Check "MCP readiness precheck records real-start blockers" -Passed $mcpReadinessPassed -Status "RESIDUAL_RISK" -Evidence "ready_for_config_use=$($mcpReadiness.ready_for_config_use); blockers=$blockedSummary" -ResidualRisk "Real MCP process startup requires network/package approval and is not executed by this local gate."
 $costEstimate = Measure-HarnessCost -Risk "medium" -InputTokenCount 1000 -OutputTokenCount 500 -ToolResultTokenCount 250 -ElapsedMs 1200 -BudgetMicroUnits 6000
 $route = Get-HarnessModelRoute -Risk "high"
 $costPassed = (

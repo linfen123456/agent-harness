@@ -48,6 +48,7 @@
 | TASK-017 | 固化 YAML 配置解析策略 | Phase 3 | P1 | Done | 2026-05-16 15:36 | 2026-05-16 15:40 | `docs/decisions/ADR-002-yaml-configuration-parsing-strategy.md`，schema 检查 PASS |
 | TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Phase 3 | P1 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | `scripts/harness/trace-archive.ps1`，Trace summary PASS |
 | TASK-019 | 准备试点项目接入包 | Phase 3 | P1 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | `scripts/create-pilot-onboarding-checklist.ps1`，试点接入指南 |
+| TASK-020 | 固化 MCP Server readiness 预检 | Phase 3 | P1 | Done | 2026-05-16 15:54 | 2026-05-16 15:57 | `scripts/harness/mcp-readiness.ps1`，真实启动阻塞条件已记录 |
 
 ## 维护规则
 
