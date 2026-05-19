@@ -191,12 +191,6 @@ function Invoke-HarnessOperationsDashboardSelfTest {
     if ([int]$summary.progress.status_counts.Done -lt 1) {
         throw "Expected dashboard to count done tasks."
     }
-    if ($summary.blocked.count -lt 1) {
-        throw "Expected dashboard to report blocked TASK-021."
-    }
-    if (-not ($summary.blocked.items | Where-Object { $_.id -eq "TASK-021" })) {
-        throw "Expected dashboard blocked list to include TASK-021."
-    }
     if (@($summary.recent_changes).Count -lt 1) {
         throw "Expected dashboard to report recent change archives."
     }

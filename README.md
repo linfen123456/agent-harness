@@ -2,7 +2,7 @@
 
 ## Current Status
 
-Local MVP and Hardening skeleton work is complete enough for governed pilot preparation. The project is not production-complete: `TASK-021` remains blocked until a real pilot project, real MCP startup verification, and remote CI evidence are provided.
+Local MVP and Hardening skeleton work is complete enough for governed pilot preparation. `TASK-021` has passed simulated/local-equivalent testing with `test_level=SIMULATED_LOCAL_EQUIVALENT`. The project is not production-complete until a real pilot project, real MCP startup verification, and remote CI evidence are provided.
 
 Run the local completion gate before release decisions:
 
@@ -74,7 +74,7 @@ Roadmap: `docs/planning/phase-4-completion-roadmap.md`.
 
 Current external completion blockers:
 
-1. Resolve `TASK-021` by providing a real pilot project path, stack, build command, test command, owner, and any required package/network approvals.
+1. Raise TASK-021 test degree from `SIMULATED_LOCAL_EQUIVALENT` to `REAL_EXTERNAL` by providing a real pilot project path, stack, build command, test command, owner, and any required package/network approvals.
 2. Run the local completion readiness gate and confirm the expected `BLOCKED_EXTERNAL` or `READY_FOR_EXTERNAL_PILOT` verdict.
 3. Execute the pilot onboarding checklist and archive one real low-risk end-to-end AI coding task.
 4. Enable remote CI and branch protection in the external repository before claiming release readiness.

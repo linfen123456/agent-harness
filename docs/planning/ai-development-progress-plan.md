@@ -50,7 +50,7 @@
 | TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Phase 3 | P1 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | `scripts/harness/trace-archive.ps1`，Trace summary PASS |
 | TASK-019 | 准备试点项目接入包 | Phase 3 | P1 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | `scripts/create-pilot-onboarding-checklist.ps1`，试点接入指南 |
 | TASK-020 | 固化 MCP Server readiness 预检 | Phase 3 | P1 | Done | 2026-05-16 15:54 | 2026-05-16 15:57 | `scripts/harness/mcp-readiness.ps1`，真实启动阻塞条件已记录 |
-| TASK-021 | 执行真实试点接入与 MCP/CI 外部验证 | Phase 3 | P1 | Blocked | 2026-05-16 15:59 |  | 阻塞：需要试点项目路径、构建/测试命令、网络/包下载授权和外部 CI 权限 |
+| TASK-021 | 执行试点接入与 MCP/CI 验证 | Phase 3 | P1 | Done | 2026-05-16 15:59 | 2026-05-19 19:10 | 模拟/本地等价测试通过；test_level=`SIMULATED_LOCAL_EQUIVALENT`；真实外部试点、真实 MCP 启动和远端 CI 未覆盖 |
 | TASK-022 | 实现本地 Task/Run/Tool/Cost 持久化骨架 | Phase 4 | P1 | Done | 2026-05-16 16:03 | 2026-05-16 16:10 | `scripts/harness/local-store.ps1`，ADR-003，回归检查 PASS 14/0 |
 | TASK-023 | 实现本地 Human-in-the-Loop 审批流骨架 | Phase 4 | P1 | Done | 2026-05-16 16:09 | 2026-05-16 16:16 | `scripts/harness/approval-flow.ps1`，回归检查 PASS 15/0 |
 | TASK-024 | 固化正式 YAML parser 迁移 readiness 评估 | Phase 4 | P1 | Done | 2026-05-16 16:17 | 2026-05-16 16:22 | `scripts/harness/yaml-parser-readiness.ps1`，回归检查 PASS 16/0 |
@@ -62,6 +62,7 @@
 | TASK-030 | 审查 `knowledge-base-platform-v2` 架构与运维文档 | Phase 4 | P1 | Done | 2026-05-17 05:20 | 2026-05-17 05:27 | `docs/architecture/` 与 `docs/operations/` 评审完成，已形成按严重级别排序的整改建议 |
 | TASK-031 | 整理未提交内容并统一项目名称为 Agent Harness | Phase 4 | P1 | Done | 2026-05-19 17:50 | 2026-05-19 17:56 | 已补充 `.gitignore`、统一项目命名、归档 TASK-031；Harness 校验通过 Checked files 41 |
 | TASK-032 | Multi-role completion readiness roadmap and local gate | Phase 4 | P1 | Done | 2026-05-19 18:43 | 2026-05-19 18:57 | Added Phase 4 completion roadmap, local readiness gate, validation/regression integration, and multi-role review archive; validation PASS 43 files, regression PASS 22/0 |
+| TASK-042 | TASK-021 simulated pilot MCP/CI validation | Phase 4 | P1 | Done | 2026-05-19 19:06 | 2026-05-19 19:13 | TASK-021 simulated/local-equivalent validation PASS; test_level=`SIMULATED_LOCAL_EQUIVALENT`; validation PASS 44 files; regression PASS 23/0 |
 
 ## 维护规则
 

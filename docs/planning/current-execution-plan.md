@@ -26,7 +26,7 @@
 | TASK-018 | 实现本地 Trace 和成本记录归档骨架 | Done | 2026-05-16 15:42 | 2026-05-16 15:46 | 已新增 `scripts/harness/trace-archive.ps1`；回归检查 PASS；Harness 校验通过 Checked files 30，directories 10 |
 | TASK-019 | 准备试点项目接入包 | Done | 2026-05-16 15:48 | 2026-05-16 15:52 | 已新增 `scripts/create-pilot-onboarding-checklist.ps1` 和试点接入指南；Harness 校验通过 Checked files 32，directories 10 |
 | TASK-020 | 固化 MCP Server readiness 预检 | Done | 2026-05-16 15:54 | 2026-05-16 15:57 | 已新增 `scripts/harness/mcp-readiness.ps1`；真实启动阻塞条件已记录；Harness 校验通过 Checked files 33，directories 10 |
-| TASK-021 | 执行真实试点接入与 MCP/CI 外部验证 | Blocked | 2026-05-16 15:59 |  | 阻塞：需要试点项目路径、技术栈、构建/测试命令、网络/包下载授权和外部 CI 权限 |
+| TASK-021 | 执行试点接入与 MCP/CI 验证 | Done | 2026-05-16 15:59 | 2026-05-19 19:10 | 模拟/本地等价测试通过；test_level=`SIMULATED_LOCAL_EQUIVALENT`；真实外部试点、真实 MCP 启动和远端 CI 未覆盖 |
 | TASK-022 | 实现本地 Task/Run/Tool/Cost 持久化骨架 | Done | 2026-05-16 16:03 | 2026-05-16 16:10 | 已新增 `scripts/harness/local-store.ps1`、ADR-003 和持久化回归门禁；回归检查 PASS 14/0 |
 | TASK-023 | 实现本地 Human-in-the-Loop 审批流骨架 | Done | 2026-05-16 16:09 | 2026-05-16 16:16 | 已新增 `scripts/harness/approval-flow.ps1` 和审批流回归门禁；回归检查 PASS 15/0 |
 | TASK-024 | 固化正式 YAML parser 迁移 readiness 评估 | Done | 2026-05-16 16:17 | 2026-05-16 16:22 | 已新增 `scripts/harness/yaml-parser-readiness.ps1` 和 parser 迁移 readiness 门禁；回归检查 PASS 16/0 |
@@ -38,6 +38,7 @@
 | TASK-030 | 审查 `knowledge-base-platform-v2` 架构与运维文档 | Done | 2026-05-17 05:20 | 2026-05-17 05:27 | 已完成 `docs/architecture` 和 `docs/operations` 架构/运维评审，输出按严重级别排序的问题清单与修复建议 |
 | TASK-031 | 整理未提交内容并统一项目名称为 Agent Harness | Done | 2026-05-19 17:50 | 2026-05-19 17:56 | 已补充 `.gitignore`、统一项目命名、归档 TASK-031；Harness 校验通过 Checked files 41 |
 | TASK-032 | Multi-role completion readiness roadmap and local gate | Done | 2026-05-19 18:43 | 2026-05-19 18:57 | Added roadmap, local completion readiness gate, validation/regression integration, docs, tests, reviews; readiness verdict BLOCKED_EXTERNAL; validation PASS 43 files; regression PASS 22/0 |
+| TASK-042 | TASK-021 simulated pilot MCP/CI validation | Done | 2026-05-19 19:06 | 2026-05-19 19:13 | TASK-021 simulated/local-equivalent validation PASS; test_level=`SIMULATED_LOCAL_EQUIVALENT`; validation PASS 44 files; regression PASS 23/0 |
 
 ## 执行日志
 
@@ -92,16 +93,19 @@
 | 2026-05-19 17:56 | 完成 TASK-031：已确认 `.harness/runs/` 为忽略的本地运行产物，其余为项目内容；命名搜索无旧项目名残留；Harness 校验通过 Checked files 41。 |
 | 2026-05-19 18:43 | Started TASK-032: multi-role completion readiness roadmap and local gate. |
 | 2026-05-19 18:57 | Completed TASK-032: completion readiness gate returned BLOCKED_EXTERNAL, harness validation passed, and regression passed 22/0. |
+| 2026-05-19 19:06 | Started TASK-042: complete TASK-021 with simulated/local-equivalent pilot, MCP and CI testing and mark test level. |
+| 2026-05-19 19:10 | TASK-021 simulated/local-equivalent validation passed with test_level=`SIMULATED_LOCAL_EQUIVALENT`; real external coverage remains none. |
+| 2026-05-19 19:13 | Completed TASK-042: pilot simulation self-test passed, completion readiness returned `SIMULATED_PASS_REAL_EXTERNAL_PENDING`, harness validation passed, and regression passed 23/0. |
 
 ## 阻塞项
 
 | ID | 阻塞原因 | 解除条件 |
 | --- | --- | --- |
-| TASK-021 | 真实试点接入与 MCP/CI 外部验证需要仓库外项目和外部权限。 | 用户提供试点项目路径、技术栈、构建命令、测试命令、项目 Owner；如需真实 MCP 启动，批准网络/包下载；如需外部 CI，提供 CI 访问方式或允许本地等价验证。 |
+| REAL-EXTERNAL | 真实外部试点、真实 MCP 进程启动和远端 CI 未覆盖；当前仅完成模拟/本地等价测试。 | 用户提供试点项目路径、技术栈、构建命令、测试命令、项目 Owner；如需真实 MCP 启动，批准网络/包下载；如需外部 CI，提供 CI 访问方式。 |
 
 ## 下一步
 
-1. 等待用户提供 TASK-021 的解除条件。
-2. 获得授权后执行真实试点接入、MCP Server 启动/失败验证和外部 CI 验证。
-3. 等待 TASK-021 真实外部验证解除条件，或继续规划更深层平台能力。
-4. 如仓库推送到 GitHub，由仓库管理员启用 Actions 并把 `Harness Validation` 配置为必需状态检查。
+1. 如需提升测试程度到 `REAL_EXTERNAL`，提供真实试点项目路径、技术栈、构建命令、测试命令和项目 Owner。
+2. 获得授权后执行真实 MCP Server 启动/失败验证和外部 CI 验证。
+3. 如仓库推送到 GitHub，由仓库管理员启用 Actions 并把 `Harness Validation` 配置为必需状态检查。
+4. 在当前阶段，将 TASK-021 结果视为 `SIMULATED_LOCAL_EQUIVALENT`，不能用于生产发布背书。

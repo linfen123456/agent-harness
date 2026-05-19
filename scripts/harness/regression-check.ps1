@@ -14,6 +14,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/context-loader.ps1")
 . (Join-Path $rootPath "scripts/harness/operations-dashboard.ps1")
 . (Join-Path $rootPath "scripts/harness/completion-readiness.ps1")
+. (Join-Path $rootPath "scripts/harness/pilot-simulation-validation.ps1")
 . (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
 . (Join-Path $rootPath "scripts/harness/config-schema.ps1")
 . (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
@@ -117,20 +118,30 @@ $operationsDashboard = Invoke-HarnessOperationsDashboard -RootPath $rootPath -Li
 $operationsDashboardPassed = (
     $operationsDashboard.progress.total_tasks -ge 20 -and
     [int]$operationsDashboard.progress.status_counts.Done -ge 1 -and
-    $operationsDashboard.blocked.count -ge 1 -and
-    ($operationsDashboard.blocked.items | Where-Object { $_.id -eq "TASK-021" }) -and
-    @($operationsDashboard.recent_changes).Count -ge 1
+    @($operationsDashboard.recent_changes).Count -ge 1 -and
+    @($operationsDashboard.residual_risks).Count -ge 1
 )
 $results += New-CheckResult -Area "operations" -Check "Operations dashboard summarizes progress, blockers and archives" -Passed $operationsDashboardPassed -Evidence "tasks=$($operationsDashboard.progress.total_tasks); blocked=$($operationsDashboard.blocked.count); recent_changes=$(@($operationsDashboard.recent_changes).Count); recent_runs=$(@($operationsDashboard.recent_runs).Count)" -ResidualRisk "Local dashboard is not a production observability backend."
+
+$pilotSimulation = Invoke-HarnessPilotSimulationValidation -RootPath $rootPath
+$pilotSimulationPassed = (
+    $pilotSimulation.verdict -eq "PASS" -and
+    $pilotSimulation.test_level -eq "SIMULATED_LOCAL_EQUIVALENT" -and
+    $pilotSimulation.simulated -and
+    -not $pilotSimulation.real_external_verified -and
+    $pilotSimulation.ci.total_tests -gt 0 -and
+    $pilotSimulation.ci.failed_tests -eq 0
+)
+$results += New-CheckResult -Area "pilot_simulation" -Check "TASK-021 simulated pilot MCP/CI validation passes with explicit test level" -Passed $pilotSimulationPassed -Status "SIMULATED_PASS" -Evidence "verdict=$($pilotSimulation.verdict); test_level=$($pilotSimulation.test_level); ci_tests=$($pilotSimulation.ci.total_tests); ci_failed=$($pilotSimulation.ci.failed_tests); real_external_verified=$($pilotSimulation.real_external_verified)" -ResidualRisk "Simulated/local-equivalent validation does not prove real external pilot, MCP process, or remote CI behavior."
 
 $completionReadiness = Invoke-HarnessCompletionReadiness -RootPath $rootPath
 $completionReadinessPassed = (
     $completionReadiness.local_readiness_ready -and
-    $completionReadiness.verdict -eq "BLOCKED_EXTERNAL" -and
-    ($completionReadiness.blocked_items | Where-Object { $_.id -eq "TASK-021" }) -and
+    $completionReadiness.verdict -in @("BLOCKED_EXTERNAL", "SIMULATED_PASS_REAL_EXTERNAL_PENDING") -and
+    $completionReadiness.pilot_simulation.verdict -eq "PASS" -and
     $completionReadiness.missing_artifacts.Count -eq 0
 )
-$results += New-CheckResult -Area "completion" -Check "Completion readiness gate separates local readiness from external blockers" -Passed $completionReadinessPassed -Status "RESIDUAL_RISK" -Evidence "verdict=$($completionReadiness.verdict); done=$($completionReadiness.task_summary.done); blocked=$($completionReadiness.task_summary.blocked); missing=$($completionReadiness.missing_artifacts.Count)" -ResidualRisk "Release remains blocked until TASK-021 real pilot, MCP startup, and external CI conditions are resolved."
+$results += New-CheckResult -Area "completion" -Check "Completion readiness gate separates simulated validation from real external completion" -Passed $completionReadinessPassed -Status "RESIDUAL_RISK" -Evidence "verdict=$($completionReadiness.verdict); done=$($completionReadiness.task_summary.done); blocked=$($completionReadiness.task_summary.blocked); missing=$($completionReadiness.missing_artifacts.Count); test_level=$($completionReadiness.pilot_simulation.test_level)" -ResidualRisk "Release remains limited until real pilot, MCP startup, and external CI conditions are resolved."
 
 $schemaResult = Invoke-HarnessConfigSchemaCheck -RootPath $rootPath
 $results += New-CheckResult -Area "config" -Check "Harness YAML schema stays within constrained parser support" -Passed ($schemaResult.valid -and $schemaResult.checked_files -eq 4) -Evidence "checked_files=$($schemaResult.checked_files)"

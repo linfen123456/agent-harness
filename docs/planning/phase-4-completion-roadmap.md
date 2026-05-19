@@ -15,9 +15,10 @@ The project is not production-complete. The remaining blockers require external 
 | MVP harness behavior | Done | State machine, Tool Registry, MCP config, eval rules, dry run | Use in low-risk pilot |
 | Hardening skeleton | Done | Cost, trace, local store, approval, eval pipeline, context loader, operations dashboard | Continue validating with local gates |
 | Completion readiness gate | Done | `scripts/harness/completion-readiness.ps1` | Run before release decisions |
-| Real pilot onboarding | Blocked | `TASK-021` | Provide pilot project path, stack, build/test commands, owner |
-| Real MCP startup verification | Blocked | `TASK-021`, `scripts/harness/mcp-readiness.ps1` | Approve package download or provide local server binaries |
-| Remote CI evidence | Blocked | `.github/workflows/harness-validation.yml` | Enable GitHub Actions and branch protection in the remote repo |
+| Simulated pilot/MCP/CI validation | Done | `TASK-021`, `scripts/harness/pilot-simulation-validation.ps1` | Test degree is `SIMULATED_LOCAL_EQUIVALENT` |
+| Real pilot onboarding | Pending real external evidence | `TASK-033` | Provide pilot project path, stack, build/test commands, owner |
+| Real MCP startup verification | Pending real external evidence | `TASK-034`, `scripts/harness/mcp-readiness.ps1` | Approve package download or provide local server binaries |
+| Remote CI evidence | Pending real external evidence | `TASK-035`, `.github/workflows/harness-validation.yml` | Enable GitHub Actions and branch protection in the remote repo |
 | Formal YAML parser migration | Blocked | `scripts/harness/yaml-parser-readiness.ps1` | Approve dependency, license, security, and CI validation |
 | Production runtime services | Pending | Local skeleton only | Choose database, queue, identity, observability, and deployment model |
 
@@ -46,8 +47,8 @@ The project is not production-complete. The remaining blockers require external 
 
 ## Recommended Execution Order
 
-1. Resolve `TASK-021` by choosing a real low-risk pilot project and approving any required external access.
+1. Treat current TASK-021 evidence as `SIMULATED_LOCAL_EQUIVALENT`, not production evidence.
 2. Run `scripts/harness/completion-readiness.ps1 -Command Check -Root .` and confirm the verdict.
-3. Execute the pilot onboarding checklist and archive the first end-to-end run.
-4. Enable remote CI and branch protection after local validation is stable.
-5. Migrate formal parser and persistence only after dependency/security approvals are complete.
+3. Resolve `TASK-033` by choosing a real low-risk pilot project and approving any required external access.
+4. Execute the pilot onboarding checklist and archive the first real end-to-end run.
+5. Enable remote CI and branch protection after local validation is stable.

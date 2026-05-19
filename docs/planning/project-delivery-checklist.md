@@ -4,7 +4,7 @@
 
 Current local verdict: `BLOCKED_EXTERNAL`.
 
-Local Agent Harness MVP and Hardening skeleton work is ready for governed pilot use when the local gates pass. Production completion remains blocked by `TASK-021`: real pilot onboarding, real MCP startup verification, and remote CI evidence require external project details or explicit approvals.
+Local Agent Harness MVP and Hardening skeleton work is ready for governed pilot use when the local gates pass. `TASK-021` has passed simulated/local-equivalent testing with `test_level=SIMULATED_LOCAL_EQUIVALENT`. Production completion still requires real pilot onboarding, real MCP startup verification, and remote CI evidence.
 
 Readiness command:
 

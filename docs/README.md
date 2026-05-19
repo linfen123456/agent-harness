@@ -42,4 +42,5 @@
 - MCP 配置模板：`.harness/mcp/`
 - 评估规则模板：`.harness/evals/`
 - 本地 Harness 自动化脚本：`scripts/harness/`，包括状态机、Tool Registry、Context Loader、Eval、Eval Pipeline、成本预算、Trace 归档、MCP readiness、本地持久化骨架、Human-in-the-Loop 审批流和 YAML parser readiness
+- TASK-021 模拟/本地等价验证脚本：`scripts/harness/pilot-simulation-validation.ps1`，输出 `test_level=SIMULATED_LOCAL_EQUIVALENT`
 - 多项目模板化辅助脚本：`scripts/export-harness-template.ps1`

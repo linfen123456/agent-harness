@@ -9,6 +9,7 @@ $ErrorActionPreference = "Stop"
 
 $completionReadinessCommand = $Command
 $rootPath = (Resolve-Path -Path $Root).Path
+. (Join-Path $rootPath "scripts/harness/pilot-simulation-validation.ps1")
 
 function Get-HarnessCompletionTableRows {
     param(
@@ -91,6 +92,7 @@ function Test-HarnessCompletionRequiredArtifacts {
         "docs/planning/project-delivery-checklist.md",
         "docs/testing/regression-checklist.md",
         "scripts/harness/completion-readiness.ps1",
+        "scripts/harness/pilot-simulation-validation.ps1",
         "scripts/harness/mcp-readiness.ps1",
         "scripts/harness/yaml-parser-readiness.ps1",
         "scripts/harness/operations-dashboard.ps1",
@@ -117,14 +119,22 @@ function Invoke-HarnessCompletionReadiness {
     $requiredArtifacts = @(Test-HarnessCompletionRequiredArtifacts -RootPath $RootPath)
     $missingArtifacts = @($requiredArtifacts | Where-Object { -not $_.exists })
     $externalBlockedTask = @($blockedItems | Where-Object { $_.id -eq "TASK-021" })
+    $pilotSimulation = Invoke-HarnessPilotSimulationValidation -RootPath $RootPath
+    $pilotSimulationPassed = (
+        $pilotSimulation.verdict -eq "PASS" -and
+        $pilotSimulation.test_level -eq "SIMULATED_LOCAL_EQUIVALENT" -and
+        -not $pilotSimulation.real_external_verified
+    )
 
     $localGateReady = (
         [int]$taskSummary.status_counts.Done -ge 31 -and
         $missingArtifacts.Count -eq 0 -and
-        $externalBlockedTask.Count -ge 1
+        ($externalBlockedTask.Count -ge 1 -or $pilotSimulationPassed)
     )
 
-    $verdict = if ($localGateReady -and $blockedItems.Count -gt 0) {
+    $verdict = if ($pilotSimulationPassed -and $blockedItems.Count -eq 0) {
+        "SIMULATED_PASS_REAL_EXTERNAL_PENDING"
+    } elseif ($localGateReady -and $blockedItems.Count -gt 0) {
         "BLOCKED_EXTERNAL"
     } elseif ($localGateReady) {
         "READY_FOR_EXTERNAL_PILOT"
@@ -146,6 +156,7 @@ function Invoke-HarnessCompletionReadiness {
             other = [int]$taskSummary.status_counts.Other
         }
         blocked_items = @($blockedItems)
+        pilot_simulation = $pilotSimulation
         required_artifacts = @($requiredArtifacts)
         missing_artifacts = @($missingArtifacts)
         external_approval_points = @(
@@ -156,7 +167,7 @@ function Invoke-HarnessCompletionReadiness {
         )
         residual_risks = @(
             "Local scripts verify the harness skeleton and governance gates, not production runtime behavior.",
-            "TASK-021 remains the release blocker for real pilot onboarding, real MCP startup, and external CI evidence.",
+            "TASK-021 is complete only at simulated/local-equivalent level unless real_external_verified becomes true.",
             "Formal persistence, production identity-backed approvals, and observability backend integrations remain future hardening work."
         )
     }
@@ -167,16 +178,16 @@ function Invoke-HarnessCompletionReadinessSelfTest {
 
     $summary = Invoke-HarnessCompletionReadiness -RootPath $RootPath
     if (-not $summary.local_readiness_ready) {
-        throw "Expected local readiness artifacts and TASK-021 external blocker to be present."
+        throw "Expected local readiness artifacts and TASK-021 simulated validation to be present."
     }
-    if ($summary.verdict -ne "BLOCKED_EXTERNAL") {
-        throw "Expected completion readiness verdict to be BLOCKED_EXTERNAL while TASK-021 is unresolved."
+    if ($summary.verdict -notin @("BLOCKED_EXTERNAL", "SIMULATED_PASS_REAL_EXTERNAL_PENDING")) {
+        throw "Expected completion readiness verdict to reflect external blocker or simulated-only completion."
     }
     if ($summary.missing_artifacts.Count -ne 0) {
         throw "Expected no missing readiness artifacts."
     }
-    if (-not ($summary.blocked_items | Where-Object { $_.id -eq "TASK-021" })) {
-        throw "Expected TASK-021 to remain the explicit external blocker."
+    if ($summary.pilot_simulation.verdict -ne "PASS") {
+        throw "Expected TASK-021 simulated validation to pass."
     }
 
     Write-Host "Completion readiness self-test passed."

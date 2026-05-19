@@ -46,6 +46,14 @@
 - [ ] MCP 调用进入统一 Trace。
 - [ ] MCP 调用失败时不会导致任务静默成功。
 
+## TASK-021 模拟验证回归
+
+- [ ] 模拟试点接入返回 `PASS`。
+- [ ] 模拟 MCP 启动与策略阻断返回 `PASS`。
+- [ ] 模拟 CI 返回 `SUCCESS`，测试数量大于 0，失败数为 0。
+- [ ] 测试程度必须标注为 `SIMULATED_LOCAL_EQUIVALENT`。
+- [ ] `real_external_verified` 必须为 `false`，不得把模拟结果声明为真实外部验证。
+
 ## 评估回归
 
 - [ ] 重复工具调用规则生效。
