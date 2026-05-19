@@ -1,10 +1,10 @@
-# Enterprise Agent Harness Blueprint
+# Agent Harness Blueprint
 
 这是一个企业级 Agent Harness 方案与落地模板仓库，目标是把 Agent 从 Demo 能力推进到可治理、可评估、可审计、可持续演进的企业级交付体系。
 
 ## 当前内容
 
-- 企业级 Agent Harness 总方案：`docs/enterprise-agent-harness-implementation-guide.md`
+- 企业级 Agent Harness 总方案：`docs/agent-harness-implementation-guide.md`
 - 仓库级 Agent 操作指南：`AGENTS.md`
 - 分析、调研、需求、架构、执行、测试、运营文档：`docs/`
 - 项目级 Harness 模板：`.harness/`
@@ -17,7 +17,7 @@
 
 1. 阅读 [文档索引](docs/README.md)。
 2. 阅读 [Agent 操作指南](AGENTS.md)。
-3. 阅读 [企业级总方案](docs/enterprise-agent-harness-implementation-guide.md)。
+3. 阅读 [企业级总方案](docs/agent-harness-implementation-guide.md)。
 4. 阅读 [执行计划](docs/planning/execution-plan.md)。
 5. 阅读 [实施 Runbook](docs/planning/implementation-runbook.md)。
 6. 使用 `.harness/` 模板初始化试点项目。

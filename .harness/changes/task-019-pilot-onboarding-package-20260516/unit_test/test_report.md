@@ -16,7 +16,7 @@ Validated pilot onboarding checklist generation and Harness baseline integration
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\create-pilot-onboarding-checklist.ps1 -ProjectName sample-pilot -ProjectPath D:\tmp\sample-pilot -TechStack PowerShell -BuildCommand "powershell -File build.ps1" -TestCommand "powershell -File test.ps1" -Owner sample-owner -OutputPath .harness\runs\pilot-onboarding-checklist.md
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness
 ```
 
 ## Results

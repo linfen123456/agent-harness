@@ -33,5 +33,5 @@ Added a pilot project onboarding checklist generator and onboarding guide.
 ## Verification
 
 - `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\create-pilot-onboarding-checklist.ps1 ... -OutputPath .harness\runs\pilot-onboarding-checklist.md`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness`
 

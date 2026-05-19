@@ -7,7 +7,7 @@ Local quality gate.
 ## Command
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness
 ```
 
 ## Result
@@ -18,7 +18,7 @@ PASS
 
 ```text
 Harness validation passed.
-Checked root: D:\IdeaProjects\ai\agent
+Checked root: D:\IdeaProjects\ai\agent-harness
 Checked files: 30
 Checked directories: 10
 ```

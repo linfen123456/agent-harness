@@ -2,13 +2,13 @@
 
 ## Environment
 
-Local PowerShell validation on `D:\IdeaProjects\ai\agent`.
+Local PowerShell validation on `D:\IdeaProjects\ai\agent-harness`.
 
 ## Commands
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-027-regression
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-027-regression
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness
 ```
 
 ## Result

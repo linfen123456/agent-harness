@@ -4,7 +4,7 @@
 
 | 工作项 | 状态 | 产物 |
 | --- | --- | --- |
-| 原始资料分析 | Done | `docs/enterprise-agent-harness-implementation-guide.md` |
+| 原始资料分析 | Done | `docs/agent-harness-implementation-guide.md` |
 | 问题分析 | Done | `docs/analysis/problem-analysis.md` |
 | 技术调研 | Done | `docs/analysis/technical-research.md` |
 | 需求规格 | Done | `docs/planning/requirements-spec.md` |

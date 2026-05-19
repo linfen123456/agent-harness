@@ -14,7 +14,7 @@ PASS
 
 ```text
 Harness validation passed.
-Checked root: D:\IdeaProjects\ai\agent
+Checked root: D:\IdeaProjects\ai\agent-harness
 Checked files: 26
 Checked directories: 10
 ```

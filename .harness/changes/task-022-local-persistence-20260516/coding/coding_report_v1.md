@@ -37,5 +37,5 @@ Implemented a local JSONL persistence skeleton for Task, Run, Tool Call and Cost
 
 ## Verification
 
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\local-store.ps1 -Command SelfTest -Root D:\IdeaProjects\ai\agent`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-022-regression`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\local-store.ps1 -Command SelfTest -Root D:\IdeaProjects\ai\agent-harness`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-022-regression`

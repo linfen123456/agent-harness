@@ -29,7 +29,7 @@
 
 | ID | 任务 | 阶段 | 优先级 | 状态 | 开始时间 | 完成时间 | 产物/记录 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TASK-000 | 原始资料分析与企业级总方案 | Phase 0 | P0 | Done | 2026-05-16 13:00 | 2026-05-16 13:17 | `docs/enterprise-agent-harness-implementation-guide.md` |
+| TASK-000 | 原始资料分析与企业级总方案 | Phase 0 | P0 | Done | 2026-05-16 13:00 | 2026-05-16 13:17 | `docs/agent-harness-implementation-guide.md` |
 | TASK-001 | 问题分析、技术调研、需求规格、概要/详细设计 | Phase 0 | P0 | Done | 2026-05-16 13:17 | 2026-05-16 13:23 | `docs/analysis/`, `docs/architecture/`, `docs/planning/requirements-spec.md` |
 | TASK-002 | 执行计划、任务拆解、测试回归、上线运营、ADR | Phase 0 | P0 | Done | 2026-05-16 13:23 | 2026-05-16 13:24 | `docs/planning/`, `docs/testing/`, `docs/operations/`, `docs/decisions/` |
 | TASK-003 | 创建项目级 `.harness` 模板 | Phase 0 | P0 | Done | 2026-05-16 13:24 | 2026-05-16 13:25 | `.harness/` |
@@ -59,6 +59,8 @@
 | TASK-027 | 实现本地 Context Loader 骨架 | Phase 4 | P1 | Done | 2026-05-16 18:05 | 2026-05-16 18:14 | `scripts/harness/context-loader.ps1`，Dry Run 17 events，回归检查 PASS 19/0 |
 | TASK-028 | 添加仓库级 Harness CI 工作流 | Phase 4 | P1 | Done | 2026-05-16 18:40 | 2026-05-16 18:47 | `.github/workflows/harness-validation.yml`；回归检查 PASS 20/0；Harness 校验通过 Checked files 40 |
 | TASK-029 | 添加本地运营摘要看板 | Phase 4 | P1 | Done | 2026-05-16 19:18 | 2026-05-16 19:24 | `scripts/harness/operations-dashboard.ps1`；回归检查 PASS 21/0；Harness 校验通过 Checked files 41 |
+| TASK-030 | 审查 `knowledge-base-platform-v2` 架构与运维文档 | Phase 4 | P1 | Done | 2026-05-17 05:20 | 2026-05-17 05:27 | `docs/architecture/` 与 `docs/operations/` 评审完成，已形成按严重级别排序的整改建议 |
+| TASK-031 | 整理未提交内容并统一项目名称为 Agent Harness | Phase 4 | P1 | Done | 2026-05-19 17:50 | 2026-05-19 17:56 | 已补充 `.gitignore`、统一项目命名、归档 TASK-031；Harness 校验通过 Checked files 41 |
 
 ## 维护规则
 

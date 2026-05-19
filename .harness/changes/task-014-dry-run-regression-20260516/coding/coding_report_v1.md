@@ -30,6 +30,6 @@ Added a repeatable MVP regression gate, `scripts/harness/regression-check.ps1`, 
 
 ## Verification
 
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-014-regression-final-v2`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-014-regression-final-v2`
 - `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1`
 

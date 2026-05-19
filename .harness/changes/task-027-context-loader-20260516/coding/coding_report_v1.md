@@ -41,7 +41,7 @@ Implemented a local Context Loader skeleton with L1/L2/L3 loading, source metada
 
 ## Verification
 
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\context-loader.ps1 -Command SelfTest -Root D:\IdeaProjects\ai\agent`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\dry-run.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-027-dry-run`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-027-regression`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\context-loader.ps1 -Command SelfTest -Root D:\IdeaProjects\ai\agent-harness`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\dry-run.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-027-dry-run`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-027-regression`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness`

@@ -19,9 +19,9 @@ Validated ADR-backed YAML parser constraints, schema guard behavior and regressi
 ## Commands
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\config-schema.ps1 -Command SelfTest -Root D:\IdeaProjects\ai\agent
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-017-regression
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\config-schema.ps1 -Command SelfTest -Root D:\IdeaProjects\ai\agent-harness
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-017-regression
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness
 ```
 
 ## Results

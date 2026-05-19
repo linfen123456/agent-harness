@@ -18,7 +18,7 @@ The repository has a reusable `.harness/` template and pilot onboarding guide. T
 ## Out of Scope
 
 - Copying files to another project.
-- Modifying repositories outside `D:\IdeaProjects\ai\agent`.
+- Modifying repositories outside `D:\IdeaProjects\ai\agent-harness`.
 - Network, package installation or external CI integration.
 
 ## Impact Analysis

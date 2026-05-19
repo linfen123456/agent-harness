@@ -17,8 +17,8 @@
 ## Commands
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\export-harness-template.ps1 -Command SelfTest -Root D:\IdeaProjects\ai\agent
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-026-regression
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\export-harness-template.ps1 -Command SelfTest -Root D:\IdeaProjects\ai\agent-harness
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-026-regression
 ```
 
 ## Results

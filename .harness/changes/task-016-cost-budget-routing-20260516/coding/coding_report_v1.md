@@ -35,6 +35,6 @@ Implemented a local cost accounting, budget fuse and model routing skeleton.
 ## Verification
 
 - `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\cost-budget.ps1 -Command SelfTest`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-016-regression`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-016-regression`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness`
 

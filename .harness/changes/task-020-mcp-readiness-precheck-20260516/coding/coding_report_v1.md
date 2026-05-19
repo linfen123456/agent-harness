@@ -32,7 +32,7 @@ Added MCP Server readiness precheck to validate config-level readiness and expli
 
 ## Verification
 
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\mcp-readiness.ps1 -Command Check -Root D:\IdeaProjects\ai\agent`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-020-regression`
-- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\mcp-readiness.ps1 -Command Check -Root D:\IdeaProjects\ai\agent-harness`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-020-regression`
+- `powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness`
 

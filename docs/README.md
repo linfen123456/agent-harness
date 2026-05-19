@@ -1,4 +1,4 @@
-# Enterprise Agent Harness Documentation
+# Agent Harness Documentation
 
 本目录是一套企业级 Agent Harness 从方案到落地的完整文档集，覆盖分析、技术调研、概要设计、实施计划、测试回归、上线运营和架构决策。
 
@@ -7,7 +7,7 @@
 | 文档 | 用途 |
 | --- | --- |
 | [Agent 操作指南](../AGENTS.md) | 仓库级 AI Agent 必读规则、进度维护、Git 和安全边界 |
-| [总方案](enterprise-agent-harness-implementation-guide.md) | 两篇文章的综合解读和企业级落地总览 |
+| [总方案](agent-harness-implementation-guide.md) | 两篇文章的综合解读和企业级落地总览 |
 | [问题分析与目标](analysis/problem-analysis.md) | 明确为什么要建设 Agent Harness、解决哪些问题 |
 | [技术调研](analysis/technical-research.md) | 对 Harness、MCP、Agent 编排、评估和可观测方案做技术选型 |
 | [需求规格说明](planning/requirements-spec.md) | 定义系统目标、用户角色、范围、非功能要求和验收标准 |

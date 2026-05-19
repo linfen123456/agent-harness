@@ -18,9 +18,9 @@ Validated local Trace archive summary generation and regression integration.
 ## Commands
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\trace-archive.ps1 -Command Archive -Root D:\IdeaProjects\ai\agent -RunId task-018-archive
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent -RunId task-018-regression-fixed
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\trace-archive.ps1 -Command Archive -Root D:\IdeaProjects\ai\agent-harness -RunId task-018-archive
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\regression-check.ps1 -Root D:\IdeaProjects\ai\agent-harness -RunId task-018-regression-fixed
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\validate-harness.ps1 -Root D:\IdeaProjects\ai\agent-harness
 ```
 
 ## Results

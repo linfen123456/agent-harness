@@ -35,6 +35,8 @@
 | TASK-027 | 实现本地 Context Loader 骨架 | Done | 2026-05-16 18:05 | 2026-05-16 18:14 | 已新增 `scripts/harness/context-loader.ps1`；Dry Run 17 events；回归检查 PASS 19/0 |
 | TASK-028 | 添加仓库级 Harness CI 工作流 | Done | 2026-05-16 18:40 | 2026-05-16 18:47 | 已新增 `.github/workflows/harness-validation.yml`；回归检查 PASS 20/0；Harness 校验通过 Checked files 40 |
 | TASK-029 | 添加本地运营摘要看板 | Done | 2026-05-16 19:18 | 2026-05-16 19:24 | 已新增 `scripts/harness/operations-dashboard.ps1`；回归检查 PASS 21/0；Harness 校验通过 Checked files 41 |
+| TASK-030 | 审查 `knowledge-base-platform-v2` 架构与运维文档 | Done | 2026-05-17 05:20 | 2026-05-17 05:27 | 已完成 `docs/architecture` 和 `docs/operations` 架构/运维评审，输出按严重级别排序的问题清单与修复建议 |
+| TASK-031 | 整理未提交内容并统一项目名称为 Agent Harness | Done | 2026-05-19 17:50 | 2026-05-19 17:56 | 已补充 `.gitignore`、统一项目命名、归档 TASK-031；Harness 校验通过 Checked files 41 |
 
 ## 执行日志
 
@@ -83,6 +85,10 @@
 | 2026-05-16 18:47 | 完成 TASK-028：CI workflow、本地 baseline guard 和聚合回归 CI 检查已完成；聚合回归 PASS 20/0，Harness 校验通过 Checked files 40。 |
 | 2026-05-16 19:18 | 开始执行 TASK-029：添加本地运营摘要看板，汇总任务进度、阻塞项、变更归档和运行元数据。 |
 | 2026-05-16 19:24 | 完成 TASK-029：本地运营摘要看板、自检、baseline validation 和聚合回归 operations 检查已完成；聚合回归 PASS 21/0，Harness 校验通过 Checked files 41。 |
+| 2026-05-17 05:20 | 开始执行 TASK-030：以架构与运维评审者视角审查 `knowledge-base-platform-v2` 的 `docs/architecture` 和 `docs/operations`。 |
+| 2026-05-17 05:27 | 完成 TASK-030：已输出按严重级别排序的可落地问题清单，覆盖架构完整性、运行时可行性、部署拓扑、容量、容灾、可观测与发布就绪度。 |
+| 2026-05-19 17:50 | 开始执行 TASK-031：检查当前未提交文件，区分项目内容与临时产物，统一项目名称为 Agent Harness，并准备提交。 |
+| 2026-05-19 17:56 | 完成 TASK-031：已确认 `.harness/runs/` 为忽略的本地运行产物，其余为项目内容；命名搜索无旧项目名残留；Harness 校验通过 Checked files 41。 |
 
 ## 阻塞项
 
