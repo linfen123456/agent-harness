@@ -106,6 +106,13 @@
 - [ ] 模板导出不包含 `.harness/runs/`。
 - [ ] 模板导出不包含 `.harness/changes/`。
 
+## Completion Readiness 回归
+
+- [ ] `completion-readiness.ps1` 输出机器可读 JSON。
+- [ ] `TASK-021` 未解除时 verdict 必须是 `BLOCKED_EXTERNAL`。
+- [ ] 本地路线图、交付清单、MCP readiness、YAML parser readiness 和 CI workflow 缺失时 readiness gate 必须失败。
+- [ ] 本地 readiness 通过不得被解释为生产发布完成。
+
 ## 发布结论
 
 ```text

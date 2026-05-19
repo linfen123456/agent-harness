@@ -18,6 +18,7 @@
 | [MVP 工程骨架计划](planning/mvp-engineering-skeleton-plan.md) | 定义状态机、Tool Registry、MCP 配置读取、Eval 规则读取和 Dry Run 的 Phase 2 实施边界 |
 | [实施 Runbook](planning/implementation-runbook.md) | 从试点项目选择到完成第一条闭环的操作步骤 |
 | [试点项目接入指南](planning/pilot-project-onboarding-guide.md) | 定义如何生成接入清单并把当前 Harness 接入真实低风险试点项目 |
+| [Phase 4 Completion Roadmap](planning/phase-4-completion-roadmap.md) | Defines local completion status, external blockers, remaining backlog, and release readiness gates. |
 | [测试与回归方案](testing/test-and-regression-plan.md) | 单测、集成、轨迹评估、回归和验收策略 |
 | [回归检查清单](testing/regression-checklist.md) | 发布前和变更后的逐项检查清单 |
 | [上线与运营方案](operations/release-and-operations-plan.md) | 上线、灰度、监控、成本、审计和持续运营 |

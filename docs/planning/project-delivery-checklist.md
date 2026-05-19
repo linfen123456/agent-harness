@@ -1,5 +1,19 @@
 # 项目交付推进清单
 
+## Completion Readiness Update
+
+Current local verdict: `BLOCKED_EXTERNAL`.
+
+Local Agent Harness MVP and Hardening skeleton work is ready for governed pilot use when the local gates pass. Production completion remains blocked by `TASK-021`: real pilot onboarding, real MCP startup verification, and remote CI evidence require external project details or explicit approvals.
+
+Readiness command:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\completion-readiness.ps1 -Command Check -Root .
+```
+
+Roadmap: `docs/planning/phase-4-completion-roadmap.md`.
+
 ## 当前状态
 
 | 工作项 | 状态 | 产物 |
@@ -73,4 +87,3 @@
 3. 用真实项目规则替换模板中的通用规则。
 4. 选择一个低风险需求执行完整流程。
 5. 根据失败点更新 Rules、Skills 和 Eval。
-

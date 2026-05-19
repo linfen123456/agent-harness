@@ -13,6 +13,7 @@ $regressionRunId = $RunId
 . (Join-Path $rootPath "scripts/harness/eval-pipeline.ps1")
 . (Join-Path $rootPath "scripts/harness/context-loader.ps1")
 . (Join-Path $rootPath "scripts/harness/operations-dashboard.ps1")
+. (Join-Path $rootPath "scripts/harness/completion-readiness.ps1")
 . (Join-Path $rootPath "scripts/harness/cost-budget.ps1")
 . (Join-Path $rootPath "scripts/harness/config-schema.ps1")
 . (Join-Path $rootPath "scripts/harness/trace-archive.ps1")
@@ -121,6 +122,15 @@ $operationsDashboardPassed = (
     @($operationsDashboard.recent_changes).Count -ge 1
 )
 $results += New-CheckResult -Area "operations" -Check "Operations dashboard summarizes progress, blockers and archives" -Passed $operationsDashboardPassed -Evidence "tasks=$($operationsDashboard.progress.total_tasks); blocked=$($operationsDashboard.blocked.count); recent_changes=$(@($operationsDashboard.recent_changes).Count); recent_runs=$(@($operationsDashboard.recent_runs).Count)" -ResidualRisk "Local dashboard is not a production observability backend."
+
+$completionReadiness = Invoke-HarnessCompletionReadiness -RootPath $rootPath
+$completionReadinessPassed = (
+    $completionReadiness.local_readiness_ready -and
+    $completionReadiness.verdict -eq "BLOCKED_EXTERNAL" -and
+    ($completionReadiness.blocked_items | Where-Object { $_.id -eq "TASK-021" }) -and
+    $completionReadiness.missing_artifacts.Count -eq 0
+)
+$results += New-CheckResult -Area "completion" -Check "Completion readiness gate separates local readiness from external blockers" -Passed $completionReadinessPassed -Status "RESIDUAL_RISK" -Evidence "verdict=$($completionReadiness.verdict); done=$($completionReadiness.task_summary.done); blocked=$($completionReadiness.task_summary.blocked); missing=$($completionReadiness.missing_artifacts.Count)" -ResidualRisk "Release remains blocked until TASK-021 real pilot, MCP startup, and external CI conditions are resolved."
 
 $schemaResult = Invoke-HarnessConfigSchemaCheck -RootPath $rootPath
 $results += New-CheckResult -Area "config" -Check "Harness YAML schema stays within constrained parser support" -Passed ($schemaResult.valid -and $schemaResult.checked_files -eq 4) -Evidence "checked_files=$($schemaResult.checked_files)"

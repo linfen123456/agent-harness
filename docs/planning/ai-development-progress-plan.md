@@ -61,6 +61,7 @@
 | TASK-029 | 添加本地运营摘要看板 | Phase 4 | P1 | Done | 2026-05-16 19:18 | 2026-05-16 19:24 | `scripts/harness/operations-dashboard.ps1`；回归检查 PASS 21/0；Harness 校验通过 Checked files 41 |
 | TASK-030 | 审查 `knowledge-base-platform-v2` 架构与运维文档 | Phase 4 | P1 | Done | 2026-05-17 05:20 | 2026-05-17 05:27 | `docs/architecture/` 与 `docs/operations/` 评审完成，已形成按严重级别排序的整改建议 |
 | TASK-031 | 整理未提交内容并统一项目名称为 Agent Harness | Phase 4 | P1 | Done | 2026-05-19 17:50 | 2026-05-19 17:56 | 已补充 `.gitignore`、统一项目命名、归档 TASK-031；Harness 校验通过 Checked files 41 |
+| TASK-032 | Multi-role completion readiness roadmap and local gate | Phase 4 | P1 | Done | 2026-05-19 18:43 | 2026-05-19 18:57 | Added Phase 4 completion roadmap, local readiness gate, validation/regression integration, and multi-role review archive; validation PASS 43 files, regression PASS 22/0 |
 
 ## 维护规则
 

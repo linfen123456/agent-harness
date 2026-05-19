@@ -1,5 +1,17 @@
 # Agent Harness Blueprint
 
+## Current Status
+
+Local MVP and Hardening skeleton work is complete enough for governed pilot preparation. The project is not production-complete: `TASK-021` remains blocked until a real pilot project, real MCP startup verification, and remote CI evidence are provided.
+
+Run the local completion gate before release decisions:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\harness\completion-readiness.ps1 -Command Check -Root .
+```
+
+Roadmap: `docs/planning/phase-4-completion-roadmap.md`.
+
 这是一个企业级 Agent Harness 方案与落地模板仓库，目标是把 Agent 从 Demo 能力推进到可治理、可评估、可审计、可持续演进的企业级交付体系。
 
 ## 当前内容
@@ -58,12 +70,11 @@
 └── README.md
 ```
 
-## 下一步
+## Next Steps
 
-当前 Phase 1 要完成：
+Current external completion blockers:
 
-- 根 README
-- Harness 完整性校验脚本
-- 示例 Changes 目录
-- 完整性校验执行
-- 初始 Git 提交
+1. Resolve `TASK-021` by providing a real pilot project path, stack, build command, test command, owner, and any required package/network approvals.
+2. Run the local completion readiness gate and confirm the expected `BLOCKED_EXTERNAL` or `READY_FOR_EXTERNAL_PILOT` verdict.
+3. Execute the pilot onboarding checklist and archive one real low-risk end-to-end AI coding task.
+4. Enable remote CI and branch protection in the external repository before claiming release readiness.

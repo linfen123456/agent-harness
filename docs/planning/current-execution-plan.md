@@ -37,6 +37,7 @@
 | TASK-029 | 添加本地运营摘要看板 | Done | 2026-05-16 19:18 | 2026-05-16 19:24 | 已新增 `scripts/harness/operations-dashboard.ps1`；回归检查 PASS 21/0；Harness 校验通过 Checked files 41 |
 | TASK-030 | 审查 `knowledge-base-platform-v2` 架构与运维文档 | Done | 2026-05-17 05:20 | 2026-05-17 05:27 | 已完成 `docs/architecture` 和 `docs/operations` 架构/运维评审，输出按严重级别排序的问题清单与修复建议 |
 | TASK-031 | 整理未提交内容并统一项目名称为 Agent Harness | Done | 2026-05-19 17:50 | 2026-05-19 17:56 | 已补充 `.gitignore`、统一项目命名、归档 TASK-031；Harness 校验通过 Checked files 41 |
+| TASK-032 | Multi-role completion readiness roadmap and local gate | Done | 2026-05-19 18:43 | 2026-05-19 18:57 | Added roadmap, local completion readiness gate, validation/regression integration, docs, tests, reviews; readiness verdict BLOCKED_EXTERNAL; validation PASS 43 files; regression PASS 22/0 |
 
 ## 执行日志
 
@@ -89,6 +90,8 @@
 | 2026-05-17 05:27 | 完成 TASK-030：已输出按严重级别排序的可落地问题清单，覆盖架构完整性、运行时可行性、部署拓扑、容量、容灾、可观测与发布就绪度。 |
 | 2026-05-19 17:50 | 开始执行 TASK-031：检查当前未提交文件，区分项目内容与临时产物，统一项目名称为 Agent Harness，并准备提交。 |
 | 2026-05-19 17:56 | 完成 TASK-031：已确认 `.harness/runs/` 为忽略的本地运行产物，其余为项目内容；命名搜索无旧项目名残留；Harness 校验通过 Checked files 41。 |
+| 2026-05-19 18:43 | Started TASK-032: multi-role completion readiness roadmap and local gate. |
+| 2026-05-19 18:57 | Completed TASK-032: completion readiness gate returned BLOCKED_EXTERNAL, harness validation passed, and regression passed 22/0. |
 
 ## 阻塞项
 
